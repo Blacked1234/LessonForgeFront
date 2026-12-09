@@ -1,0 +1,31 @@
+/* Tokeny marki „Zeszyt z zakładkami” (źródło: makiety/makiety.css). Zakreślacz nigdy jako kolor tekstu;
+   Karteczka tylko dla Produkcji. */
+:root {
+  --atrament: #2A3B8F;
+  --atrament-ciemny: #1F2C6E;
+  --zakreslacz: #DDF247;
+  --zakreslacz-tlo: #F9FCE3;
+  --karteczka: #F6A6C6;
+  --papier: #FBFCFE;
+  --kratka: #DCE5F2;
+  --kratka-jasna: #EEF2F9;
+  --grafit: #2F3237;
+  --grafit-jasny: #565C68;
+  --biel: #FFFFFF;
+  --obramowanie: #B9C4D6;
+  --sukces: #2C6B3F;
+  --blad: #A3203A;
+
+  --naglowki: "Literata", Georgia, serif;
+  --tekst: "Atkinson Hyperlegible Next", "IPA Fallback", system-ui, sans-serif;
+
+  --t-male: 0.8125rem;
+  --t-tekst: 1rem;
+  --t-h3: 1.1875rem;
+  --t-h2: 1.625rem;
+  --t-h1: 1.875rem;
+
+  --promien: 6px;
+  --cien-menu: 0 8px 24px rgba(47, 50, 55, 0.12);
+  --szerokosc-tresci: 1240px;
+}
