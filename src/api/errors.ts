@@ -1,14 +1,19 @@
 /** Błąd API w formacie ProblemDetail: kod maszynowy, komunikat po polsku i błędy pól formularza. */
 export class ApiError extends Error {
-  constructor(
-    readonly status: number,
-    readonly code: string,
-    readonly detail: string,
-    readonly errors: Record<string, string> = {},
-    readonly props: Record<string, unknown> = {},
-  ) {
+  readonly status: number
+  readonly code: string
+  readonly detail: string
+  readonly errors: Record<string, string>
+  readonly props: Record<string, unknown>
+
+  constructor(status: number, code: string, detail: string, errors: Record<string, string> = {}, props: Record<string, unknown> = {}) {
     super(detail)
     this.name = 'ApiError'
+    this.status = status
+    this.code = code
+    this.detail = detail
+    this.errors = errors
+    this.props = props
   }
 }
 

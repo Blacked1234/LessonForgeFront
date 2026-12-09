@@ -70,7 +70,7 @@ describe('apiFetch', () => {
   it('maps a ProblemDetail with field errors to ApiError', async () => {
     document.cookie = 'XSRF-TOKEN=t; path=/'
     mockFetch(problem(400, { code: 'VALIDATION_FAILED', detail: 'Popraw zaznaczone pola.', errors: { email: 'To nie wygląda na adres e-mail.' } }))
-    const error = await apiFetch('/api/auth/register', { method: 'POST', json: {} }).catch((e) => e)
+    const error = (await apiFetch('/api/auth/register', { method: 'POST', json: {} }).catch((e: unknown) => e)) as ApiError
     expect(error).toBeInstanceOf(ApiError)
     expect(error.status).toBe(400)
     expect(error.code).toBe('VALIDATION_FAILED')
@@ -81,7 +81,7 @@ describe('apiFetch', () => {
   it('keeps extra problem properties such as nextSlotAt', async () => {
     document.cookie = 'XSRF-TOKEN=t; path=/'
     mockFetch(problem(429, { code: 'LESSON_QUOTA_EXCEEDED', detail: 'Limit', nextSlotAt: '2026-12-14T09:00:00Z' }))
-    const error = await apiFetch('/api/lessons', { method: 'POST', json: {} }).catch((e) => e)
+    const error = (await apiFetch('/api/lessons', { method: 'POST', json: {} }).catch((e: unknown) => e)) as ApiError
     expect(error.props.nextSlotAt).toBe('2026-12-14T09:00:00Z')
   })
 
