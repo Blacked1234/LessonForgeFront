@@ -5,6 +5,7 @@ import { HomePage } from '../home/HomePage'
 import { AccountPage } from '../account/AccountPage'
 import { DashboardPage } from '../dashboard/DashboardPage'
 import { LibraryPage } from '../library/LibraryPage'
+import { WizardPage } from '../wizard/WizardPage'
 import { AppLayout } from './AppLayout'
 import { Placeholder } from './Placeholder'
 
@@ -18,7 +19,7 @@ export const routes: RouteObject[] = [
     children: [
       { path: '/pulpit', element: <DashboardPage /> },
       { path: '/lekcje', element: <Placeholder title="Lekcje" /> },
-      { path: '/lekcje/nowa', element: <Placeholder title="Nowa lekcja" /> },
+      { path: '/lekcje/nowa', element: <WizardPage /> },
       { path: '/lekcje/:id', element: <Placeholder title="Lekcja" /> },
       { path: '/kursy', element: <Placeholder title="Kursy" /> },
       { path: '/kursy/nowy', element: <Placeholder title="Nowy kurs" /> },

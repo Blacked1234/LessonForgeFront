@@ -1,0 +1,6 @@
+.strony { display: flex; flex-wrap: wrap; gap: 8px; }
+.strona { width: 66px; padding: 0; border: 0; background: none; text-align: center; font-size: 0.75rem; color: var(--grafit-jasny); cursor: pointer; }
+.strona img { display: block; width: 66px; height: 88px; object-fit: cover; object-position: top; border: 1px solid var(--kratka); background: var(--kratka-jasna); margin-bottom: 3px; }
+.strona[aria-pressed="true"] { color: var(--atrament); font-weight: 700; }
+.strona[aria-pressed="true"] img { outline: 3px solid var(--atrament); outline-offset: -1px; }
+.wiecej { align-self: center; }
