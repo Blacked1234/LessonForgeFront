@@ -1,0 +1,23 @@
+import type { components } from './schema'
+
+/** Skróty do typów generowanych z OpenAPI backendu (npm run api:types). */
+type S = components['schemas']
+export type MeResponse = S['MeResponse']
+export type UsageResponse = S['UsageResponse']
+export type CourseSummary = S['CourseSummary']
+export type CourseResponse = S['CourseResponse']
+export type LessonResponse = S['LessonResponse']
+export type LessonSummary = S['LessonSummary']
+export type LessonPage = S['LessonPage']
+export type LessonContent = S['LessonContent']
+export type Stage = S['Stage']
+export type ReserveTask = S['ReserveTask']
+export type MaterialResponse = S['MaterialResponse']
+export type SelectionSummary = S['SelectionSummary']
+export type BriefSuggestion = S['BriefSuggestion']
+export type ReviewItemResponse = S['ReviewItemResponse']
+export type ReviewItemsResponse = S['ReviewItemsResponse']
+export type CreateLessonRequest = S['CreateLessonRequest']
+export type CreateCourseRequest = S['CreateCourseRequest']
+export type JobSummary = S['JobSummary']
+export type StageKey = Stage['key']

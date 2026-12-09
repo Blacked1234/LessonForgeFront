@@ -1,0 +1,3 @@
+.logo { font-family: var(--naglowki); font-weight: 600; font-size: 1.1875rem; color: var(--grafit); display: inline-flex; align-items: center; gap: 8px; }
+.logo i { width: 14px; height: 18px; border: 2px solid var(--atrament); border-radius: 2px; position: relative; display: inline-block; }
+.logo i::after { content: ""; position: absolute; right: -7px; top: 3px; width: 6px; height: 6px; background: var(--zakreslacz); }

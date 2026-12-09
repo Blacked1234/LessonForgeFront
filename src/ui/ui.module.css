@@ -1,0 +1,13 @@
+.przycisk { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--atrament); color: var(--biel); font-weight: 700; padding: 10px 18px; border-radius: var(--promien); border: 0; cursor: pointer; text-decoration: none; }
+.przycisk:hover { background: var(--atrament-ciemny); }
+.przycisk:disabled { background: #9AA3BD; cursor: not-allowed; }
+.cichy { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--atrament); color: var(--atrament); font-weight: 700; padding: 7px 14px; border-radius: var(--promien); background: var(--biel); cursor: pointer; text-decoration: none; font-size: 0.875rem; }
+.cichy:disabled { border-color: var(--obramowanie); color: var(--grafit-jasny); cursor: not-allowed; }
+.link { background: none; border: 0; padding: 0; color: var(--atrament); font-weight: 700; cursor: pointer; text-decoration: none; }
+.pole { display: block; margin-top: 12px; }
+.pole label { display: block; font-size: var(--t-male); font-weight: 700; margin-bottom: 4px; }
+.pole input, .pole select, .pole textarea { width: 100%; border: 1px solid var(--obramowanie); border-radius: var(--promien); padding: 9px 10px; background: var(--biel); }
+.pole input[aria-invalid="true"], .pole textarea[aria-invalid="true"] { border-color: var(--blad); }
+.bladPola { display: block; color: var(--blad); font-size: var(--t-male); margin-top: 4px; }
+.komunikat { border-left: 4px solid var(--blad); background: #FCEFF2; padding: 8px 12px; font-size: 0.9375rem; margin-top: 12px; }
+.male { font-size: var(--t-male); color: var(--grafit-jasny); }

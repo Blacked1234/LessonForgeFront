@@ -1,0 +1,6 @@
+.tlo { min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; background: linear-gradient(var(--kratka-jasna) 1px, transparent 1px) 0 0 / 100% 24px, var(--papier); }
+.logo { display: flex; justify-content: center; margin-bottom: 16px; text-decoration: none; }
+.karta { width: min(380px, 100%); background: var(--biel); border: 1px solid var(--kratka); padding: 26px 28px; }
+.karta h1 { font-size: 1.625rem; margin: 0 0 4px; }
+.karta form > button { width: 100%; margin-top: 18px; }
+.zmiana { text-align: center; font-size: 0.875rem; margin-top: 14px; }
