@@ -1,0 +1,10 @@
+.tresc { max-width: var(--szerokosc-tresci); margin: 0 auto; padding: 36px 40px 48px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
+.tresc h1 { font-size: 1.875rem; margin-bottom: 10px; }
+.tresc p { max-width: 52ch; margin: 0 0 12px; }
+.tresc ul { padding-left: 18px; margin: 0 0 18px; }
+.siatka { border-collapse: collapse; width: 100%; background: linear-gradient(var(--kratka-jasna) 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, var(--kratka-jasna) 1px, transparent 1px) 0 0 / 22px 100%, var(--biel); border: 1px solid var(--kratka); }
+.siatka th, .siatka td { padding: 10px 8px; text-align: center; font-size: 0.875rem; }
+.siatka th { color: var(--grafit-jasny); font-weight: 600; }
+.siatka th[scope="row"] { text-align: left; color: var(--grafit); }
+.siatka td span { display: inline-block; width: 34px; height: 22px; border-radius: 3px; background: var(--kratka); opacity: 0.55; }
+@media (max-width: 1023px) { .tresc { grid-template-columns: 1fr; padding: 20px 16px; } }

@@ -1,0 +1,8 @@
+.tresc { max-width: 760px; margin: 0 auto; padding: 30px 40px 48px; }
+.tresc h1 { font-size: 1.875rem; margin-bottom: 18px; }
+.blok { background: var(--biel); border: 1px solid var(--kratka); padding: 18px 22px; margin-bottom: 18px; }
+.blok h2 { font-size: 1.1875rem; margin-bottom: 10px; }
+.dane { display: grid; grid-template-columns: 220px 1fr; gap: 8px 16px; margin: 0; }
+.dane dt { color: var(--grafit-jasny); }
+.dane dd { margin: 0; font-weight: 600; }
+.akcje { display: flex; align-items: center; gap: 14px; margin-top: 14px; }

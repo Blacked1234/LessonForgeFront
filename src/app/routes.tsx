@@ -2,6 +2,9 @@ import type { RouteObject } from 'react-router'
 import { LoginPage } from '../auth/LoginPage'
 import { RegisterPage } from '../auth/RegisterPage'
 import { HomePage } from '../home/HomePage'
+import { AccountPage } from '../account/AccountPage'
+import { DashboardPage } from '../dashboard/DashboardPage'
+import { LibraryPage } from '../library/LibraryPage'
 import { AppLayout } from './AppLayout'
 import { Placeholder } from './Placeholder'
 
@@ -13,15 +16,15 @@ export const routes: RouteObject[] = [
   {
     element: <AppLayout />,
     children: [
-      { path: '/pulpit', element: <Placeholder title="Pulpit" /> },
+      { path: '/pulpit', element: <DashboardPage /> },
       { path: '/lekcje', element: <Placeholder title="Lekcje" /> },
       { path: '/lekcje/nowa', element: <Placeholder title="Nowa lekcja" /> },
       { path: '/lekcje/:id', element: <Placeholder title="Lekcja" /> },
       { path: '/kursy', element: <Placeholder title="Kursy" /> },
       { path: '/kursy/nowy', element: <Placeholder title="Nowy kurs" /> },
       { path: '/kursy/:id', element: <Placeholder title="Kurs" /> },
-      { path: '/biblioteka', element: <Placeholder title="Biblioteka" /> },
-      { path: '/konto', element: <Placeholder title="Konto i plan" /> },
+      { path: '/biblioteka', element: <LibraryPage /> },
+      { path: '/konto', element: <AccountPage /> },
     ],
   },
 ]
