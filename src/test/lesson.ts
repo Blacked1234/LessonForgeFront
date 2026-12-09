@@ -1,0 +1,17 @@
+import type { LessonContent, LessonResponse } from '../api/types'
+import sample from '../../../backend/src/test/resources/fixtures/samples/en-b1-present-perfect-lesson6.json'
+
+/** Prawdziwy przykład treści lekcji (ten sam, który backend waliduje w SampleLessonsTest). */
+export const sampleContent = sample as unknown as LessonContent
+
+export function lessonResponse(over: Partial<LessonResponse> = {}): LessonResponse {
+  return {
+    id: 'l7', status: 'READY', language: 'EN', cefrLevel: 'B1', lessonType: 'GRAMMAR', durationMin: 60, scriptLanguage: 'PL',
+    courseId: 'c1', lessonNo: 7, topic: 'Podróże', audience: { ageGroup: 'ADULTS', groupSize: 8, mode: 'IN_PERSON', oneToOne: false },
+    learnerGoal: null, content: sampleContent,
+    latestJob: { id: 'j1', scope: 'FULL', status: 'SUCCEEDED', createdAt: '2026-12-09T18:00:00Z', finishedAt: '2026-12-09T18:01:00Z' },
+    materials: [{ materialId: 'm1', originalName: 'English File B1.pdf', pageFrom: 42, pageTo: 44, available: true }],
+    createdAt: '2026-12-09T18:00:00Z', updatedAt: '2026-12-09T18:01:00Z',
+    ...over,
+  }
+}

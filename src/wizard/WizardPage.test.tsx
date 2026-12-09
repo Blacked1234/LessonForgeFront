@@ -122,6 +122,26 @@ describe('kreator nowej lekcji', () => {
     expect(posts[0].body).toMatchObject({ courseId: 'c1', language: 'EN', cefrLevel: 'B1', durationMin: 60, scriptLanguage: 'PL', materials: [] })
   })
 
+  it('a single lesson asks for language, level and group and sends them', async () => {
+    const calls = api()
+    const { user } = renderRoute('/lekcje/nowa')
+    await user.click(await screen.findByRole('radio', { name: /Pojedyncza lekcja, bez kursu/ }))
+    await user.click(screen.getByRole('button', { name: 'Dalej: materiały' }))
+    await user.click(await screen.findByRole('button', { name: 'Pomiń: bez materiałów' }))
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Język nauczany' }), 'DE')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Poziom' }), 'A2')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Grupa' }), 'TEENS')
+    await user.clear(screen.getByRole('spinbutton', { name: 'Liczba osób' }))
+    await user.type(screen.getByRole('spinbutton', { name: 'Liczba osób' }), '12')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Forma' }), 'ONLINE')
+    expect(within(screen.getByRole('complementary', { name: 'Plan lekcji' })).getByText('młodzież, 12 os., online')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Przygotuj lekcję' }))
+    await waitFor(() => expect(calls.some((c) => c.path === '/api/lessons' && c.method === 'POST')).toBe(true))
+    expect(calls.find((c) => c.path === '/api/lessons' && c.method === 'POST')!.body).toMatchObject({
+      courseId: null, language: 'DE', cefrLevel: 'A2', audience: { ageGroup: 'TEENS', groupSize: 12, mode: 'ONLINE', oneToOne: false },
+    })
+  })
+
   it('no quota left disables the button and says when the next lesson is possible', async () => {
     api({ 'GET /api/me/usage': json(200, { ...usage, lessons: { used: 8, limit: 8, nextSlotAt: '2026-12-14T09:00:00Z' } }) })
     const { user } = await toMaterials()

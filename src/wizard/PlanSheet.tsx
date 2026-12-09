@@ -34,7 +34,7 @@ export function PlanSheet({ state, course, courseDetail, files }: {
       <dl>
         {course && d.topic && (<><dt>Kurs</dt><dd>{course.name}, lekcja {course.nextLessonNo}</dd></>)}
         <dt>Język</dt>{language ? <dd>{languageName[language]} {level}</dd> : empty('do wyboru')}
-        <dt>Grupa</dt>{audience ? <dd>{audienceText(audience)}</dd> : empty('z kursu')}
+        <dt>Grupa</dt>{audience ? <dd>{audienceText(audience)}</dd> : empty(state.mode === 'single' ? 'do opisania' : 'z kursu')}
         <dt>Cel</dt>{goal ? <dd>{goalName[goal.kind]}{goal.exam ? `: ${goal.exam}` : ''}</dd> : empty('ogólny')}
         <dt>Czas</dt><dd>{d.durationMin ?? course?.defaultDurationMin ?? 60} min</dd>
         <dt>Materiały</dt>{materials.length ? <dd>{materials.join('; ')}</dd> : empty(state.step < 2 ? 'jeszcze nie wybrane' : 'bez materiałów')}

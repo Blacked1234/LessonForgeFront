@@ -46,6 +46,7 @@ export function StepDetails({ course, single, picks, details, usage, onChange, o
       .finally(() => setSuggesting(false))
   }, [picks, details.analyzedFor, details.language, details.cefrLevel, single, onChange])
 
+  const audience = details.audience ?? { oneToOne: false }
   const language = course?.language ?? details.language
   const duration = details.durationMin ?? course?.defaultDurationMin ?? 60
   const remaining = usage ? usage.lessons.limit - usage.lessons.used : undefined
@@ -73,6 +74,17 @@ export function StepDetails({ course, single, picks, details, usage, onChange, o
               <select id="l-poziom" value={details.cefrLevel ?? ''} onChange={(e) => onChange({ cefrLevel: e.target.value as WizardDetails['cefrLevel'] })}>
                 <option value="" disabled>wybierz</option>
                 {levels.map((l) => <option key={l}>{l}</option>)}
+              </select></div>
+            <div className={ui.pole}><label htmlFor="l-grupa">Grupa</label>
+              <select id="l-grupa" value={details.audience?.ageGroup ?? ''} onChange={(e) => onChange({ audience: { ...audience, ageGroup: (e.target.value || null) as never } })}>
+                <option value="">bez szczegółów</option><option value="ADULTS">dorośli</option><option value="TEENS">młodzież</option><option value="CHILDREN">dzieci</option>
+              </select></div>
+            <div className={ui.pole}><label htmlFor="l-osoby">Liczba osób</label>
+              <input id="l-osoby" type="number" min={1} max={40} value={details.audience?.groupSize ?? ''}
+                onChange={(e) => onChange({ audience: { ...audience, groupSize: e.target.value ? Number(e.target.value) : null, oneToOne: e.target.value === '1' } })} /></div>
+            <div className={ui.pole}><label htmlFor="l-forma">Forma</label>
+              <select id="l-forma" value={details.audience?.mode ?? ''} onChange={(e) => onChange({ audience: { ...audience, mode: (e.target.value || null) as never } })}>
+                <option value="">bez szczegółów</option><option value="IN_PERSON">stacjonarnie</option><option value="ONLINE">online</option>
               </select></div>
           </>
         )}
