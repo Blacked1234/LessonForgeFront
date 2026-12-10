@@ -11,6 +11,7 @@ export function lessonResponse(over: Partial<LessonResponse> = {}): LessonRespon
     learnerGoal: null, content: sampleContent,
     latestJob: { id: 'j1', scope: 'FULL', status: 'SUCCEEDED', createdAt: '2026-12-09T18:00:00Z', finishedAt: '2026-12-09T18:01:00Z' },
     materials: [{ materialId: 'm1', originalName: 'English File B1.pdf', pageFrom: 42, pageTo: 44, available: true }],
+    sectionRegensUsed: 2,
     createdAt: '2026-12-09T18:00:00Z', updatedAt: '2026-12-09T18:01:00Z',
     ...over,
   }

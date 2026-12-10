@@ -505,6 +505,8 @@ export interface components {
             content?: components["schemas"]["LessonContent"] | null;
             latestJob?: components["schemas"]["JobSummary"] | null;
             materials: components["schemas"]["LessonMaterialInfo"][];
+            /** Format: int32 */
+            sectionRegensUsed: number;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
