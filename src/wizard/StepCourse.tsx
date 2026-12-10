@@ -38,7 +38,7 @@ export function StepCourse({ courses, state, onChange, onNext, onCancel }: {
         </label>
         {creating && (
           <div className={styles.plik}>
-            <CourseForm onCreated={(c) => { setCreating(false); onChange({ mode: 'course', courseId: c.id }) }} onCancel={() => setCreating(false)} />
+            <CourseForm onSaved={(c) => { setCreating(false); onChange({ mode: 'course', courseId: c.id }) }} onCancel={() => setCreating(false)} />
           </div>
         )}
         <label className={`${styles.opcja} ${styles.inna}`}>

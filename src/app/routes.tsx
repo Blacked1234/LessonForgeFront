@@ -3,6 +3,8 @@ import { LoginPage } from '../auth/LoginPage'
 import { RegisterPage } from '../auth/RegisterPage'
 import { HomePage } from '../home/HomePage'
 import { AccountPage } from '../account/AccountPage'
+import { CoursePage } from '../courses/CoursePage'
+import { CoursesPage, NewCoursePage } from '../courses/CoursesPage'
 import { DashboardPage } from '../dashboard/DashboardPage'
 import { LibraryPage } from '../library/LibraryPage'
 import { WizardPage } from '../wizard/WizardPage'
@@ -22,9 +24,9 @@ export const routes: RouteObject[] = [
       { path: '/lekcje', element: <Placeholder title="Lekcje" /> },
       { path: '/lekcje/nowa', element: <WizardPage /> },
       { path: '/lekcje/:id', element: <LessonPage /> },
-      { path: '/kursy', element: <Placeholder title="Kursy" /> },
-      { path: '/kursy/nowy', element: <Placeholder title="Nowy kurs" /> },
-      { path: '/kursy/:id', element: <Placeholder title="Kurs" /> },
+      { path: '/kursy', element: <CoursesPage /> },
+      { path: '/kursy/nowy', element: <NewCoursePage /> },
+      { path: '/kursy/:id', element: <CoursePage /> },
       { path: '/biblioteka', element: <LibraryPage /> },
       { path: '/konto', element: <AccountPage /> },
     ],
