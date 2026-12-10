@@ -11,6 +11,7 @@ import { Field } from '../ui/Field'
 import { Logo } from '../ui/Logo'
 import ui from '../ui/ui.module.css'
 import styles from './AuthLayout.module.css'
+import { safeNext } from './safeNext'
 import { meKey } from './useMe'
 
 const schema = z.object({
@@ -18,11 +19,6 @@ const schema = z.object({
   password: z.string().min(1, 'Podaj hasło.'),
 })
 type Form = z.infer<typeof schema>
-
-/** Bezpieczny powrót tylko na ścieżki tej aplikacji. */
-export function safeNext(next: string | null): string {
-  return next && next.startsWith('/') && !next.startsWith('//') ? next : '/pulpit'
-}
 
 export function LoginPage() {
   const [params] = useSearchParams()
@@ -35,6 +31,7 @@ export function LoginPage() {
     setMessage(undefined)
     try {
       const me = await apiFetch<MeResponse>('/api/auth/login', { method: 'POST', json: form })
+      queryClient.clear() // dane poprzedniego konta (np. po wygaśnięciu sesji) nie mogą mignąć nowemu
       queryClient.setQueryData(meKey, me)
       navigate(safeNext(params.get('dalej')), { replace: true })
     } catch (e) {

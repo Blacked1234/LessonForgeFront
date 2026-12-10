@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { useRef } from 'react'
 import { apiFetch } from '../api/client'
 import { ApiError } from '../api/errors'
 import type { LessonResponse } from '../api/types'
@@ -19,14 +20,24 @@ export function inProgress(lesson?: LessonResponse): boolean {
  * (2 → 4 → 8 → 15 s), a `reconnecting` mówi „łączę ponownie” zamiast pokazywać błąd lekcji.
  */
 export function useLessonPolling(id: string, { pollMs = 2000, backoffMs = [2000, 4000, 8000, 15000] }: Options = {}) {
+  const failures = useRef(0) // nieudane próby z rzędu (licznik React Query zeruje się przy każdej próbie)
   const query = useQuery({
     queryKey: lessonKey(id),
-    queryFn: () => apiFetch<LessonResponse>(`/api/lessons/${id}`),
+    queryFn: async () => {
+      try {
+        const lesson = await apiFetch<LessonResponse>(`/api/lessons/${id}`)
+        failures.current = 0
+        return lesson
+      } catch (e) {
+        failures.current++
+        throw e
+      }
+    },
     retry: false,
     refetchInterval: (q) => {
       const error = q.state.error
       if (error instanceof ApiError && error.status === 0) {
-        const n = Math.max(q.state.fetchFailureCount, 1)
+        const n = Math.max(failures.current, 1)
         return backoffMs[Math.min(n - 1, backoffMs.length - 1)]
       }
       if (error) return false

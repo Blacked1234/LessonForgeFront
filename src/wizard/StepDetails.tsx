@@ -25,18 +25,28 @@ export function StepDetails({ course, single, picks, details, usage, onChange, o
   const [grammarText, setGrammarText] = useState(details.grammarFocus.join(', '))
   const [vocabText, setVocabText] = useState(details.vocabFocus.join(', '))
   const requested = useRef<string>(undefined)
+  const typed = useRef({ topic: '', grammar: '', vocab: '' })
+  useEffect(() => { typed.current = { topic: details.topic, grammar: grammarText, vocab: vocabText } })
 
   useEffect(() => {
     const key = materialsKey(picks)
     if (!picks.length || details.analyzedFor === key || requested.current === key) return
     requested.current = key
     setSuggesting(true)
+    const before = typed.current
     apiFetch<BriefSuggestion>('/api/materials/analyze', { method: 'POST', json: { items: picks } })
       .then((s) => {
-        setGrammarText(s.grammar.join(', '))
-        setVocabText(s.vocabulary.join(', '))
+        // pola zmienione w czasie czekania zostają takie, jak wpisał je lektor
+        const now = typed.current
+        const grammar = now.grammar === before.grammar
+        const vocab = now.vocab === before.vocab
+        if (grammar) setGrammarText(s.grammar.join(', '))
+        if (vocab) setVocabText(s.vocabulary.join(', '))
         onChange({
-          topic: s.topic, grammarFocus: s.grammar, vocabFocus: s.vocabulary, analyzedFor: key,
+          analyzedFor: key,
+          ...(now.topic === before.topic ? { topic: s.topic } : {}),
+          ...(grammar ? { grammarFocus: s.grammar } : {}),
+          ...(vocab ? { vocabFocus: s.vocabulary } : {}),
           ...(single && !details.language && s.language ? { language: s.language } : {}),
           ...(single && !details.cefrLevel && s.cefrLevel ? { cefrLevel: s.cefrLevel } : {}),
           ...(s.lessonType ? { lessonType: s.lessonType } : {}),

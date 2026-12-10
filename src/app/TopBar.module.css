@@ -12,4 +12,5 @@
 .pozycja { display: block; padding: 8px 14px; font-size: 0.9375rem; color: var(--grafit); text-decoration: none; cursor: pointer; outline: none; }
 .pozycja[data-highlighted] { background: var(--kratka-jasna); }
 .wyszukiwarka { min-width: 340px; }
-@media (max-width: 1023px) { .pasek { flex-wrap: wrap; gap: 12px; padding: 10px 16px; } .wyszukiwarka { min-width: 0; flex: 1; } }
+@media (max-width: 1023px) { .pasek { flex-wrap: wrap; gap: 12px; padding: 10px 16px; } .prawo { margin-left: 0; width: 100%; flex-wrap: wrap; gap: 8px 16px; } .wyszukiwarka { min-width: 0; flex: 1 1 100%; } .konto { margin-left: auto; } }
+@media (max-width: 519px) { .menu a { padding: 8px 8px; } }

@@ -1,0 +1,4 @@
+.formularz { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: end; }
+.szer { grid-column: 1 / -1; }
+.akcje { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
+@media (max-width: 519px) { .formularz { grid-template-columns: 1fr; } }

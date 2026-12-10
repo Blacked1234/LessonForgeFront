@@ -2,6 +2,7 @@ import { screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { json, me, mockApi, problem, usage } from '../test/api'
 import { renderRoute } from '../test/render'
+import { safeNext } from './safeNext'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -53,5 +54,26 @@ describe('sesja i logowanie', () => {
     expect(await screen.findByText('To nie wygląda na adres e-mail.')).toBeInTheDocument()
     expect(screen.getByText('Hasło musi mieć od 10 do 128 znaków.')).toBeInTheDocument()
     expect(screen.getByLabelText('E-mail')).toHaveAttribute('aria-invalid', 'true')
+  })
+})
+
+describe('powrót po zalogowaniu', () => {
+  it('accepts only paths of this application', () => {
+    expect(safeNext('/kursy?x=1')).toBe('/kursy?x=1')
+    for (const bad of [null, '', 'https://zly.example', '//zly.example', '/\\zly.example', 'javascript:alert(1)']) expect(safeNext(bad), String(bad)).toBe('/pulpit')
+  })
+
+  it('logging in drops data cached for the previous account', async () => {
+    mockApi({
+      'POST /api/auth/login': json(200, me), 'GET /api/me': json(200, me), 'GET /api/me/usage': json(200, usage),
+      'GET /api/courses': json(200, []), 'GET /api/lessons': json(200, { items: [], page: 0, totalPages: 0, totalItems: 0 }),
+    })
+    const { user, queryClient } = renderRoute('/zaloguj')
+    queryClient.setQueryData(['lesson', 'cudza'], { id: 'cudza' })
+    await user.type(await screen.findByLabelText('E-mail'), 'inny@szkola.pl')
+    await user.type(screen.getByLabelText('Hasło'), 'dlugie-haslo-123')
+    await user.click(screen.getByRole('button', { name: 'Zaloguj się' }))
+    await screen.findByRole('heading', { name: 'Przygotuj lekcję' })
+    expect(queryClient.getQueryData(['lesson', 'cudza'])).toBeUndefined()
   })
 })

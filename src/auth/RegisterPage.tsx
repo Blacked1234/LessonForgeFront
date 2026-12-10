@@ -11,7 +11,7 @@ import { Field } from '../ui/Field'
 import { Logo } from '../ui/Logo'
 import ui from '../ui/ui.module.css'
 import styles from './AuthLayout.module.css'
-import { safeNext } from './LoginPage'
+import { safeNext } from './safeNext'
 import { meKey } from './useMe'
 
 const schema = z.object({
@@ -32,6 +32,7 @@ export function RegisterPage() {
     setMessage(undefined)
     try {
       const me = await apiFetch<MeResponse>('/api/auth/register', { method: 'POST', json: form })
+      queryClient.clear()
       queryClient.setQueryData(meKey, me)
       navigate(safeNext(params.get('dalej')), { replace: true })
     } catch (e) {

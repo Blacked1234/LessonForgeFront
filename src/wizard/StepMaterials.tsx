@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { apiFetch } from '../api/client'
 import { ApiError } from '../api/errors'
 import type { MaterialResponse, SelectionSummary } from '../api/types'
@@ -17,7 +17,13 @@ export function StepMaterials({ picks, onChange, onBack, onNext, onSkip }: {
 }) {
   const [over, setOver] = useState(false)
   const files = useQuery({ queryKey: materialsListKey, queryFn: () => apiFetch<MaterialResponse[]>('/api/materials') })
-  const { upload, uploading, errors } = useUpload((m) => onChange([...picks, { materialId: m.id }]))
+  // Kilka plików wgrywa się po kolei: każdy dokłada się do aktualnej listy, nie do tej z chwili wybrania plików.
+  const latest = useRef(picks)
+  useEffect(() => { latest.current = picks }, [picks])
+  const { upload, uploading, errors } = useUpload((m) => {
+    latest.current = [...latest.current, { materialId: m.id }]
+    onChange(latest.current)
+  })
   const check = useQuery({
     queryKey: ['selection-check', materialsKey(picks)],
     queryFn: () => apiFetch<SelectionSummary>('/api/materials/selection-check', { method: 'POST', json: { items: picks } }),

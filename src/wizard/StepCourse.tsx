@@ -21,8 +21,8 @@ export function StepCourse({ courses, state, onChange, onNext, onCancel }: {
         <legend className="sr-only">Grupa</legend>
         {courses.map((c) => (
           <label key={c.id} className={styles.opcja}>
-            <input type="radio" name="kurs" checked={state.mode === 'course' && state.courseId === c.id}
-              onChange={() => onChange({ mode: 'course', courseId: c.id })} />
+            <input type="radio" name="kurs" checked={!creating && state.mode === 'course' && state.courseId === c.id}
+              onChange={() => { setCreating(false); onChange({ mode: 'course', courseId: c.id }) }} />
             <span className={styles.n}>{c.name}</span>
             <span className={styles.p}>lekcja {c.nextLessonNo}</span>
             <span className={styles.d}>

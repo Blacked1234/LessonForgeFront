@@ -85,6 +85,44 @@ describe('kreator nowej lekcji', () => {
     expect(await screen.findByText('zaszyfrowany.pdf: Ten PDF jest chroniony hasłem.')).toBeInTheDocument()
   })
 
+  it('keeps every file when several are uploaded at once', async () => {
+    let n = 0
+    const list: unknown[] = []
+    api({
+      'GET /api/materials': () => json(200, list),
+      'POST /api/materials': () => { const m = { ...pdf, id: `u${++n}`, originalName: `strona-${n}.pdf`, pageCount: 1 }; list.push(m); return json(201, m) },
+      'POST /api/materials/selection-check': ({ body }) => { const k = (body as { items: unknown[] }).items.length; return json(200, { files: k, pages: k, filesLimit: 6, pagesLimit: 15 }) },
+    })
+    const { user } = await toMaterials()
+    await user.upload(screen.getByLabelText(/wybierz z komputera/), [1, 2, 3].map((i) => new File(['%PDF'], `strona-${i}.pdf`, { type: 'application/pdf' })))
+    expect(await screen.findByText(byFullText('Pliki: 3 z 6'))).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: 'usuń' })).toHaveLength(3)
+  })
+
+  it('a suggestion arriving late does not overwrite what the teacher already typed', async () => {
+    let answer: (r: Response) => void = () => {}
+    api({ 'POST /api/materials/analyze': () => new Promise<Response>((r) => { answer = r }) })
+    const { user } = await toMaterials()
+    await user.click(await screen.findByRole('button', { name: 'Dodaj English File B1.pdf' }))
+    await user.click(screen.getByRole('button', { name: 'Strona 3' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Dalej: zajęcia' })).toBeEnabled())
+    await user.click(screen.getByRole('button', { name: 'Dalej: zajęcia' }))
+    await user.type(await screen.findByLabelText('Temat'), 'Mój temat')
+    answer(json(200, { topic: 'Temat z materiałów', grammar: ['present perfect'], vocabulary: ['been'] }))
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Gramatyka' })).toHaveValue('present perfect'))
+    expect(screen.getByLabelText('Temat')).toHaveValue('Mój temat')
+  })
+
+  it('choosing an existing course after "Nowy kurs" closes the new course form', async () => {
+    api()
+    const { user } = renderRoute('/lekcje/nowa')
+    await user.click(await screen.findByRole('radio', { name: /Nowy kurs/ }))
+    await user.click(screen.getByRole('radio', { name: /B1 wtorki, dorośli/ }))
+    expect(screen.queryByLabelText('Nazwa kursu')).not.toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: /B1 wtorki, dorośli/ })).toBeChecked()
+    expect(screen.getByRole('button', { name: 'Dalej: materiały' })).toBeEnabled()
+  })
+
   it('fills topic, grammar and vocabulary from the materials and does not block when that fails', async () => {
     api()
     const { user } = await toMaterials()

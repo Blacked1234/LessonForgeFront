@@ -5,6 +5,7 @@ import { ApiError } from '../api/errors'
 import type { CourseResponse, CreateCourseRequest } from '../api/types'
 import { goalName, languageName } from '../common/labels'
 import ui from '../ui/ui.module.css'
+import styles from './CourseForm.module.css'
 import { courseKey, coursesKey } from './useCourses'
 
 const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const
@@ -38,8 +39,8 @@ export function CourseForm({ course, onSaved, onCancel }: { course?: CourseRespo
   const needsDetail = ['EXAM', 'WORK', 'CUSTOM'].includes(form.learnerGoal.kind)
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); create.mutate() }} aria-label={course ? 'Ustawienia kursu' : 'Nowy kurs'}>
-      <div className={ui.pole}><label htmlFor="kurs-nazwa">Nazwa kursu</label>
+    <form className={styles.formularz} onSubmit={(e) => { e.preventDefault(); create.mutate() }} aria-label={course ? 'Ustawienia kursu' : 'Nowy kurs'}>
+      <div className={`${ui.pole} ${styles.szer}`}><label htmlFor="kurs-nazwa">Nazwa kursu</label>
         <input id="kurs-nazwa" required value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="np. B1 wtorki, dorośli"
           aria-invalid={error?.errors.name ? 'true' : undefined} />
         {error?.errors.name && <span className={ui.bladPola}>{error.errors.name}</span>}</div>
@@ -74,8 +75,8 @@ export function CourseForm({ course, onSaved, onCancel }: { course?: CourseRespo
             onChange={(e) => set('learnerGoal', form.learnerGoal.kind === 'EXAM' ? { kind: 'EXAM', exam: e.target.value }
               : form.learnerGoal.kind === 'WORK' ? { kind: 'WORK', industry: e.target.value } : { kind: 'CUSTOM', note: e.target.value })} /></div>
       )}
-      {error && Object.keys(error.errors).length === 0 && <p role="alert" className={ui.komunikat}>{error.detail}</p>}
-      <div style={{ display: 'flex', gap: 12, marginTop: 16 }}>
+      {error && Object.keys(error.errors).length === 0 && <p role="alert" className={`${ui.komunikat} ${styles.szer}`}>{error.detail}</p>}
+      <div className={`${styles.szer} ${styles.akcje}`}>
         <button type="submit" className={ui.przycisk} disabled={create.isPending}>Zapisz kurs</button>
         {onCancel && <button type="button" className={ui.link} onClick={onCancel}>Anuluj</button>}
       </div>
