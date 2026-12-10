@@ -723,6 +723,10 @@ export interface components {
             lessonType: "GRAMMAR" | "VOCABULARY" | "SPEAKING" | "READING" | "LISTENING" | "WRITING" | "EXAM_PREP" | "MIXED";
             /** @enum {string} */
             status: "DRAFT" | "QUEUED" | "GENERATING" | "READY" | "FAILED";
+            /** Format: uuid */
+            courseId?: string | null;
+            /** Format: int32 */
+            lessonNo?: number | null;
             /** Format: date-time */
             createdAt: string;
         };
@@ -757,9 +761,9 @@ export interface components {
             items: components["schemas"]["ReviewItemResponse"][];
         };
         CsrfToken: {
-            parameterName?: string;
             headerName?: string;
             token?: string;
+            parameterName?: string;
         };
         CsrfResponse: {
             headerName: string;

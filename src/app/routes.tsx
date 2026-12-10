@@ -8,9 +8,9 @@ import { CoursesPage, NewCoursePage } from '../courses/CoursesPage'
 import { DashboardPage } from '../dashboard/DashboardPage'
 import { LibraryPage } from '../library/LibraryPage'
 import { WizardPage } from '../wizard/WizardPage'
+import { LessonsPage } from '../lessons/LessonsPage'
 import { LessonPage } from '../lesson/LessonPage'
 import { AppLayout } from './AppLayout'
-import { Placeholder } from './Placeholder'
 
 /** Trasy z rozdz. 6 specyfikacji; ekrany zastępowane przez kolejne zadania planu. */
 export const routes: RouteObject[] = [
@@ -21,7 +21,7 @@ export const routes: RouteObject[] = [
     element: <AppLayout />,
     children: [
       { path: '/pulpit', element: <DashboardPage /> },
-      { path: '/lekcje', element: <Placeholder title="Lekcje" /> },
+      { path: '/lekcje', element: <LessonsPage /> },
       { path: '/lekcje/nowa', element: <WizardPage /> },
       { path: '/lekcje/:id', element: <LessonPage /> },
       { path: '/kursy', element: <CoursesPage /> },

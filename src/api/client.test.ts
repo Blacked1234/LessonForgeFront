@@ -127,6 +127,7 @@ describe('apiDownload', () => {
     }))
     const { blob, fileName } = await apiDownload('/api/lessons/1/export?variant=teacher')
     expect(fileName).toBe('have-you-ever-skrypt.pdf')
+    expect(new Headers(calls[0].init.headers).get('Accept')).toBe('*/*') // nie JSON: backend odrzuciłby prośbę o PDF (406)
     expect(await blob.text()).toBe('%PDF')
   })
 })

@@ -48,6 +48,7 @@ export function WizardPage() {
       void queryClient.invalidateQueries({ queryKey: usageKey })
       void queryClient.invalidateQueries({ queryKey: ['lessons'] })
       void queryClient.invalidateQueries({ queryKey: ['courses'] })
+      void queryClient.invalidateQueries({ queryKey: ['course'] })
       navigate(`/lekcje/${id}`)
     },
     onSettled: () => { sending.current = false },

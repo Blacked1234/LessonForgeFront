@@ -48,7 +48,7 @@ async function send(path: string, init: RequestInit): Promise<Response> {
 async function request(path: string, init: ApiInit = {}, retried = false): Promise<Response> {
   const method = (init.method ?? 'GET').toUpperCase()
   const headers = new Headers(init.headers)
-  headers.set('Accept', 'application/json')
+  if (!headers.has('Accept')) headers.set('Accept', 'application/json')
   let body = init.body
   if (init.json !== undefined) {
     headers.set('Content-Type', 'application/json')

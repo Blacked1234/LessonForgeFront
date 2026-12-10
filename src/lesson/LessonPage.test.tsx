@@ -37,6 +37,22 @@ describe('ekran lekcji', () => {
     expect(screen.getByText(/Czytam materiały: English File B1.pdf, s. 42–44/)).toBeInTheDocument()
   })
 
+  it('a lesson that just became ready refreshes lists, courses and the review bank', async () => {
+    let gets = 0
+    mockApi({
+      'GET /api/me': json(200, me), 'GET /api/me/usage': json(200, usage), 'GET /api/courses': json(200, [course]),
+      'GET /api/lessons/l7': () => json(200, ++gets === 1 ? lessonResponse({ status: 'GENERATING', content: null }) : lessonResponse()),
+    })
+    const { queryClient } = renderRoute('/lekcje/l7')
+    queryClient.setQueryData(['lessons', 'recent'], { items: [] })
+    queryClient.setQueryData(['course', 'c1'], {})
+    queryClient.setQueryData(['review-items', 'c1', 'last'], {})
+    await screen.findByRole('heading', { name: 'Cele lekcji' }, { timeout: 5000 })
+    for (const key of [['lessons', 'recent'], ['course', 'c1'], ['review-items', 'c1', 'last']]) {
+      expect(queryClient.getQueryState(key)?.isInvalidated, key.join('/')).toBe(true)
+    }
+  }, 10000)
+
   it('failed lesson explains why, says the quota is back and retries through the wizard', async () => {
     api(lessonResponse({ status: 'FAILED', content: null, latestJob: { id: 'j1', scope: 'FULL', status: 'FAILED', error: 'Usługa AI jest chwilowo niedostępna.', createdAt: '2026-12-09T18:00:00Z' } }))
     const { user, router } = renderRoute('/lekcje/l7')
