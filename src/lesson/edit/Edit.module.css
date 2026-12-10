@@ -1,0 +1,36 @@
+.pasek { display: flex; align-items: center; gap: 18px; padding: 10px 22px; border-bottom: 1px solid var(--kratka); background: #FCFDFE; font-size: 0.875rem; }
+.os { flex: 1; height: 10px; display: flex; border-radius: 2px; overflow: hidden; background: var(--kratka-jasna); }
+.os i { display: block; height: 100%; border-right: 2px solid var(--biel); background: #CBD3DF; }
+.os i.p1 { background: var(--atrament); } .os i.p2 { background: var(--zakreslacz); } .os i.p3 { background: var(--karteczka); }
+.ok { color: var(--sukces); font-weight: 700; } .zle { color: var(--blad); font-weight: 700; }
+.narzedzia { position: absolute; right: 16px; top: 12px; display: flex; gap: 8px; }
+.narzedzia button { font-size: 0.8125rem; font-weight: 700; color: var(--atrament); border: 1px solid var(--kratka); border-radius: 5px; padding: 4px 9px; background: var(--biel); cursor: pointer; }
+.narzedzia button:hover { border-color: var(--atrament); }
+.narzedzia button:disabled { color: var(--grafit-jasny); cursor: not-allowed; border-color: var(--kratka); }
+.zNarzedziami { padding-right: 240px; }
+.edycja { background: #FBFCFF; box-shadow: inset 0 0 0 2px var(--atrament); }
+.edycja label, .pola label, .podpis { display: block; font-size: 0.8125rem; font-weight: 700; margin: 8px 0 2px; }
+.edycja input, .edycja textarea, .pola input, .pola textarea { width: 100%; border: 1px solid var(--obramowanie); border-radius: 5px; padding: 6px 9px; background: var(--biel); font-size: 0.9375rem; font-weight: 400; }
+.edycja textarea, .pola textarea { min-height: 44px; resize: vertical; field-sizing: content; }
+.edycja input.minuty { width: 52px; padding: 3px 4px; font-weight: 700; }
+.krok { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 6px; align-items: start; }
+.krok span { display: flex; gap: 4px; padding-top: 6px; }
+.ikona { border: 1px solid var(--kratka); background: var(--biel); border-radius: 4px; cursor: pointer; padding: 1px 7px; font-size: 0.8125rem; }
+.akcje { display: flex; gap: 14px; justify-content: flex-end; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.bledy { margin: 8px 0 0; padding-left: 18px; color: var(--blad); font-size: 0.875rem; }
+.trwa { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--atrament); font-size: 0.875rem; }
+.popover { width: 350px; background: var(--biel); border: 1px solid #CBD3DF; border-radius: 8px; box-shadow: 0 10px 28px rgba(47, 50, 55, 0.16); padding: 14px; z-index: 20; font-size: 0.875rem; }
+.popover h4 { font-size: 1rem; margin-bottom: 6px; }
+.popover textarea { width: 100%; font-weight: 400; font-size: 0.9375rem; margin-top: 2px; min-height: 60px; border: 1px solid var(--obramowanie); border-radius: 5px; padding: 8px 9px; }
+.popover label { display: block; font-weight: 700; font-size: 0.8125rem; margin: 6px 0 2px; }
+.szybkie { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+.szybkie button { border: 1px solid var(--kratka); border-radius: 12px; padding: 2px 9px; font-size: 0.8125rem; background: var(--kratka-jasna); cursor: pointer; }
+.nakladka { position: fixed; inset: 0; background: rgba(47, 50, 55, 0.35); z-index: 40; }
+.okno { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(420px, 92vw); background: var(--biel); border: 1px solid var(--kratka); border-radius: 8px; padding: 22px 24px; z-index: 41; }
+.okno h2 { font-size: 1.375rem; margin-bottom: 6px; }
+.stan { font-size: 0.8125rem; font-weight: 700; color: var(--sukces); white-space: nowrap; }
+.niezapisane { color: var(--blad); }
+.licznik { font-size: 0.8125rem; color: var(--grafit-jasny); white-space: nowrap; }
+.pola { padding: 22px 28px; }
+.pola h2 { font-size: 1.375rem; margin-bottom: 8px; }
+.gora { display: flex; justify-content: flex-end; padding: 14px 22px 0; }

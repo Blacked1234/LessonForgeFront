@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { apiDownload, apiFetch, setUnauthenticatedHandler } from './client'
+import { apiDownload, apiFetch, pushUnauthenticatedHandler, setUnauthenticatedHandler } from './client'
 import { ApiError } from './errors'
 
 type Call = { url: string; init: RequestInit }
@@ -91,6 +91,20 @@ describe('apiFetch', () => {
     mockFetch(problem(401, { code: 'UNAUTHENTICATED', detail: 'Zaloguj się, aby kontynuować.' }))
     await expect(apiFetch('/api/me')).rejects.toMatchObject({ status: 401 })
     expect(handler).toHaveBeenCalledOnce()
+  })
+
+  it('a pushed handler replaces the base one until it is removed', async () => {
+    const base = vi.fn()
+    const editor = vi.fn()
+    setUnauthenticatedHandler(base)
+    const remove = pushUnauthenticatedHandler(editor)
+    mockFetch(problem(401, { code: 'UNAUTHENTICATED', detail: 'x' }), problem(401, { code: 'UNAUTHENTICATED', detail: 'x' }))
+    await apiFetch('/api/me').catch(() => undefined)
+    expect(editor).toHaveBeenCalledOnce()
+    expect(base).not.toHaveBeenCalled()
+    remove()
+    await apiFetch('/api/me').catch(() => undefined)
+    expect(base).toHaveBeenCalledOnce()
   })
 
   it('reports network failures as status 0 NETWORK', async () => {

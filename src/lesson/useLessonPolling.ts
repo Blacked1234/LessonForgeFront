@@ -34,5 +34,5 @@ export function useLessonPolling(id: string, { pollMs = 2000, backoffMs = [2000,
     },
   })
   const reconnecting = query.error instanceof ApiError && query.error.status === 0
-  return { lesson: query.data, reconnecting, error: reconnecting ? undefined : (query.error as ApiError | null), refetch: query.refetch }
+  return { lesson: query.data, fetchedAt: query.dataUpdatedAt, reconnecting, error: reconnecting ? undefined : (query.error as ApiError | null), refetch: query.refetch }
 }

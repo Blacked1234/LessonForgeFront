@@ -117,7 +117,7 @@ export function StepDetails({ course, single, picks, details, usage, onChange, o
         <div className={`${ui.pole} ${styles.szer}`}><label htmlFor="l-cel">Cel kursantów na tę lekcję</label>
           <select id="l-cel" value={goalKind} onChange={(e) => onChange({ learnerGoal: e.target.value ? { kind: e.target.value as never } : null })}>
             <option value="">{course ? `Jak w kursie (${goalName[course.learnerGoal.kind]})` : 'Ogólna komunikacja'}</option>
-            {Object.entries(goalName).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            {Object.entries(goalName).filter(([k]) => course || k !== 'GENERAL').map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select></div>
       </div>
 
@@ -127,6 +127,8 @@ export function StepDetails({ course, single, picks, details, usage, onChange, o
         <span>
           {noQuota ? (
             <span className={ui.male}>Wykorzystano limit lekcji.{usage?.lessons.nextSlotAt ? ` Kolejną lekcję przygotujesz od ${fullDate(usage.lessons.nextSlotAt)}.` : ''}</span>
+          ) : single && (!details.language || !details.cefrLevel) ? (
+            <span className={ui.male}>Wybierz język i poziom.</span>
           ) : remaining !== undefined && (
             <span className={ui.male}>Zużyje 1 z {remaining} {remaining === 1 ? 'pozostałej lekcji' : 'pozostałych lekcji'}</span>
           )}

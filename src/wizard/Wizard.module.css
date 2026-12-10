@@ -34,7 +34,7 @@
 .bledy { margin: 0 0 12px; padding-left: 18px; color: var(--blad); font-size: 0.875rem; }
 .formularz { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
 .szer { grid-column: 1 / -1; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 12px 0 0; }
+.chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; border: 0; padding: 0; margin: 12px 0 0; }
 .chips legend { font-size: var(--t-male); font-weight: 700; margin-bottom: 4px; padding: 0; }
 .chips label { border: 1px solid var(--obramowanie); border-radius: 6px; padding: 5px 10px; font-size: 0.875rem; background: var(--biel); cursor: pointer; }
 .chips label:has(input:checked) { background: var(--atrament); border-color: var(--atrament); color: var(--biel); font-weight: 700; }

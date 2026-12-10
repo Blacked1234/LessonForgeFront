@@ -6,12 +6,27 @@ import { ApiError, networkError, toApiError } from './errors'
  */
 type ApiInit = RequestInit & { json?: unknown }
 
-let onUnauthenticated: () => void = () => {}
+let baseHandler: () => void = () => {}
+const pushed: Array<() => void> = []
 
-/** Ustawia reakcję na brak sesji (401), np. przejście do logowania albo okno ponownego logowania. */
+/** Podstawowa reakcja na brak sesji (401): ustawia ją korzeń aplikacji. */
 export function setUnauthenticatedHandler(handler: () => void) {
-  onUnauthenticated = handler
+  baseHandler = handler
 }
+
+/**
+ * Ekran przejmuje reakcję na 401 na czas swojego życia (np. edytor lekcji otwiera okno logowania,
+ * zamiast przenosić na stronę logowania i gubić zmiany). Zwraca funkcję przywracającą poprzednią.
+ */
+export function pushUnauthenticatedHandler(handler: () => void): () => void {
+  pushed.push(handler)
+  return () => {
+    const i = pushed.lastIndexOf(handler)
+    if (i >= 0) pushed.splice(i, 1)
+  }
+}
+
+const onUnauthenticated = () => (pushed.at(-1) ?? baseHandler)()
 
 function readCookie(name: string): string | undefined {
   return document.cookie.split('; ').find((c) => c.startsWith(name + '='))?.slice(name.length + 1)

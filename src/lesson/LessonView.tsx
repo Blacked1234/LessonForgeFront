@@ -14,7 +14,7 @@ export type Panel = 'script' | 'handout' | 'key' | 'notes'
 export function StageCard({ stage, tools }: { stage: Stage; tools?: ReactNode }) {
   const color = stageColor(stage.key)
   return (
-    <section id={stageAnchor(stage.key)} className={styles.etap} aria-labelledby={`${stageAnchor(stage.key)}-t`}>
+    <section id={stageAnchor(stage.key)} className={styles.etap} data-tools={tools ? '' : undefined} aria-labelledby={`${stageAnchor(stage.key)}-t`}>
       <div className={styles.czas}>{stage.durationMin} min<small>{stageName[stage.key]}<br />{stage.interaction}</small></div>
       <div className={styles.tresc}>
         <h3 id={`${stageAnchor(stage.key)}-t`}>{stage.title} {color && <span className={`${styles.znak} ${styles[color]}`}>{stageName[stage.key]}</span>}</h3>
@@ -30,10 +30,24 @@ export function StageCard({ stage, tools }: { stage: Stage; tools?: ReactNode })
   )
 }
 
+/** Zadanie rezerwowe tylko do czytania. */
+export function ReserveCard({ task, tools }: { task: LessonContent['reserveTask']; tools?: ReactNode }) {
+  return (
+    <section id={stageAnchor('RESERVE')} className={`${styles.etap} ${styles.rezerwa}`} data-tools={tools ? '' : undefined}>
+      <div className={styles.czas}>{task.durationMin} min<small>Rezerwa<br />gdy zostanie czas</small></div>
+      <div className={styles.tresc}>
+        <h3>Zadanie rezerwowe: {task.title}</h3>
+        <p className={styles.cel}>Cel: {task.aim}</p>
+        <ol>{task.teacherSteps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+        {tools}
+      </div>
+    </section>
+  )
+}
+
 function Script({ content, renderStage, renderReserve }: {
   content: LessonContent; renderStage: (s: Stage) => ReactNode; renderReserve?: () => ReactNode
 }) {
-  const r = content.reserveTask
   return (
     <>
       {content.warnings.map((w) => <p key={w} className={styles.ostrzezenie}>{w}</p>)}
@@ -44,16 +58,7 @@ function Script({ content, renderStage, renderReserve }: {
         ))}</ol>
       </section>
       {content.stages.map((s) => <div key={s.key}>{renderStage(s)}</div>)}
-      {renderReserve ? renderReserve() : (
-        <section id={stageAnchor('RESERVE')} className={`${styles.etap} ${styles.rezerwa}`}>
-          <div className={styles.czas}>{r.durationMin} min<small>Rezerwa<br />gdy zostanie czas</small></div>
-          <div className={styles.tresc}>
-            <h3>Zadanie rezerwowe: {r.title}</h3>
-            <p className={styles.cel}>Cel: {r.aim}</p>
-            <ol>{r.teacherSteps.map((s, i) => <li key={i}>{s}</li>)}</ol>
-          </div>
-        </section>
-      )}
+      {renderReserve ? renderReserve() : <ReserveCard task={content.reserveTask} />}
       {content.timeSavers.length > 0 && (
         <div className={styles.gdyBrak}><b>Gdy zabraknie czasu:</b>
           {content.timeSavers.map((t) => <div key={t.stageKey + t.tip}>{stageName[t.stageKey]}: {t.tip}</div>)}
@@ -106,10 +111,10 @@ export function Notes({ content }: { content: LessonContent }) {
 }
 
 /** Gotowa lekcja: nagłówek, druk, przełącznik widoków, kartka z zakładkami. */
-export function LessonView({ lesson, content, course, renderStage, renderReserve, panels, headerExtra }: {
+export function LessonView({ lesson, content, course, renderStage, renderReserve, panels, headerExtra, beforeScript }: {
   lesson: LessonResponse; content: LessonContent; course?: CourseSummary
   renderStage?: (s: Stage) => ReactNode; renderReserve?: () => ReactNode
-  panels?: Partial<Record<Exclude<Panel, 'script'>, ReactNode>>; headerExtra?: ReactNode
+  panels?: Partial<Record<Exclude<Panel, 'script'>, ReactNode>>; headerExtra?: ReactNode; beforeScript?: ReactNode
 }) {
   const [panel, setPanel] = useState<Panel>('script')
   return (
@@ -138,6 +143,7 @@ export function LessonView({ lesson, content, course, renderStage, renderReserve
           {panel === 'script' && (
             <>
               <StageTabs content={content} />
+              {beforeScript}
               <Script content={content} renderStage={renderStage ?? ((s) => <StageCard stage={s} />)} renderReserve={renderReserve} />
             </>
           )}
