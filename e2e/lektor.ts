@@ -6,6 +6,7 @@ export const HASLO = 'lokalne-konto-testowe-1'
 export async function zarejestruj(page: Page): Promise<string> {
   const email = `e2e-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`
   await page.goto('/rejestracja')
+  if (process.env.E2E_INVITE) await page.getByLabel('Kod zaproszenia').fill(process.env.E2E_INVITE)
   await page.getByLabel('Imię').fill('Ewa')
   await page.getByLabel('E-mail').fill(email)
   await page.getByLabel('Hasło').fill(HASLO)

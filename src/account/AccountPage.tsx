@@ -4,6 +4,7 @@ import { plural } from '../common/plural'
 import { fullDate } from '../common/relativeDate'
 import { useUsage } from '../quota/useUsage'
 import ui from '../ui/ui.module.css'
+import { ChangePassword, DeleteAccount } from './AccountActions'
 import styles from './AccountPage.module.css'
 
 /** Konto i plan: dane, wykorzystanie limitu i limity planu. Zmiana planu po testach (płatności, krok 9). */
@@ -37,6 +38,8 @@ export function AccountPage() {
           <span className={ui.male}>Zmiana planu będzie dostępna po testach.</span>
         </div>
       </section>
+      <ChangePassword />
+      <DeleteAccount />
     </main>
   )
 }

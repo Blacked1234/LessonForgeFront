@@ -8,3 +8,4 @@
 .akcje { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
 @media (max-width: 1023px) { .tresc { padding: 20px 16px 40px; } }
 @media (max-width: 519px) { .dane { grid-template-columns: minmax(0, 1fr); gap: 0; } .dane dd { margin-bottom: 10px; overflow-wrap: anywhere; } .akcje { flex-wrap: wrap; } }
+.haslo { max-width: 360px; }

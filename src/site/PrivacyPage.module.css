@@ -1,0 +1,7 @@
+.tresc { max-width: 720px; margin: 0 auto; padding: 28px 24px 60px; line-height: 1.6; }
+.logo { text-decoration: none; }
+.tresc h1 { font-size: var(--t-h1); margin: 28px 0 8px; }
+.tresc h2 { font-size: var(--t-h3); margin: 28px 0 6px; }
+.tresc p { margin: 0 0 10px; }
+.tresc ul { margin: 0 0 10px; padding-left: 20px; }
+.tresc li { margin-bottom: 4px; }

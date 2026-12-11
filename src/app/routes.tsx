@@ -7,6 +7,7 @@ import { CoursePage } from '../courses/CoursePage'
 import { CoursesPage, NewCoursePage } from '../courses/CoursesPage'
 import { DashboardPage } from '../dashboard/DashboardPage'
 import { LibraryPage } from '../library/LibraryPage'
+import { PrivacyPage } from '../site/PrivacyPage'
 import { WizardPage } from '../wizard/WizardPage'
 import { LessonsPage } from '../lessons/LessonsPage'
 import { LessonPage } from '../lesson/LessonPage'
@@ -17,6 +18,7 @@ export const routes: RouteObject[] = [
   { path: '/', element: <HomePage /> },
   { path: '/zaloguj', element: <LoginPage /> },
   { path: '/rejestracja', element: <RegisterPage /> },
+  { path: '/prywatnosc', element: <PrivacyPage /> },
   {
     element: <AppLayout />,
     children: [

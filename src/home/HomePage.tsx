@@ -275,7 +275,7 @@ export function HomePage() {
       <footer className={s.stopka}>
             <div className={`${s.kontener} ${s.stopkaWnetrze}`}>
               <p><Logo /></p>
-              <p>Nazwa robocza. Wersja do testów z lektorami.</p>
+              <p>Wersja do testów z lektorami. <Link to="/prywatnosc">Polityka prywatności</Link></p>
             </div>
           </footer>
     </div>

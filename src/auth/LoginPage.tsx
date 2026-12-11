@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { apiFetch } from '../api/client'
 import { ApiError } from '../api/errors'
 import type { MeResponse } from '../api/types'
+import { useSite } from '../site/useSite'
 import { Field } from '../ui/Field'
 import { Logo } from '../ui/Logo'
 import ui from '../ui/ui.module.css'
@@ -24,6 +25,7 @@ export function LoginPage() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
+  const site = useSite()
   const [message, setMessage] = useState<string>()
   const { register, handleSubmit, formState } = useForm<Form>({ resolver: zodResolver(schema) })
 
@@ -52,6 +54,7 @@ export function LoginPage() {
             {message && <p role="alert" className={ui.komunikat}>{message}</p>}
             <button type="submit" className={ui.przycisk} disabled={formState.isSubmitting}>Zaloguj się</button>
           </form>
+          {site?.contactEmail && <p className={`${styles.zmiana} ${ui.male}`}>Nie pamiętasz hasła? Napisz: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>}
           <p className={styles.zmiana}>Nie masz konta? <Link to={`/rejestracja${params.size ? `?${params}` : ''}`}>Załóż je za darmo</Link></p>
         </div>
       </div>
