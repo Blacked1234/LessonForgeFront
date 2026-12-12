@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Makieta 4: gotowa lekcja</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="makiety.css">
+<style>
+  .l-tlo { background: #F3F5F9; padding: 22px 168px 40px 40px; }
+  .l-glowa { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; }
+  .l-glowa .sciezka { font-size: 13px; color: var(--grafit-jasny); margin-bottom: 4px; }
+  .l-glowa h2 { font-family: var(--naglowki); font-weight: 600; font-size: 28px; margin: 0; line-height: 1.15; }
+  .l-glowa .meta { font-size: 14px; color: var(--grafit-jasny); margin-top: 4px; }
+  .akcje { display: flex; gap: 10px; align-items: center; }
+  .zapisano { font-size: 13px; color: #2C6B3F; font-weight: 700; margin-right: 6px; }
+  .menu-druk { position: relative; }
+  .menu-druk .lista { position: absolute; right: 0; top: calc(100% + 6px); background: var(--biel); border: 1px solid #CBD3DF; border-radius: 8px; box-shadow: 0 8px 24px rgba(47,50,55,.12); width: 250px; padding: 6px 0; z-index: 3; font-size: 14px; }
+  .menu-druk .lista div { padding: 8px 14px; }
+  .menu-druk .lista div small { display: block; color: var(--grafit-jasny); }
+  .menu-druk .lista div:first-child { background: var(--kratka-jasna); }
+
+  .przelacznik { display: inline-flex; border: 1.5px solid var(--atrament); border-radius: 6px; overflow: hidden; margin: 6px 0 14px; }
+  .przelacznik span { padding: 7px 16px; font-weight: 700; font-size: 14px; color: var(--atrament); background: var(--biel); }
+  .przelacznik span.on { background: var(--atrament); color: var(--biel); }
+
+  .arkusz { position: relative; background: var(--biel); border: 1px solid var(--kratka); padding: 0 0 20px; }
+  .suma { display: flex; justify-content: space-between; align-items: center; padding: 10px 22px; border-bottom: 1px solid var(--kratka); background: #FCFDFE; font-size: 14px; position: sticky; top: 0; }
+  .suma .ok { color: #2C6B3F; font-weight: 700; }
+  .suma .os { flex: 1; margin: 0 18px; height: 10px; display: flex; border-radius: 2px; overflow: hidden; }
+  .suma .os i { display: block; height: 100%; border-right: 2px solid var(--biel); background: #CBD3DF; }
+  .suma .os i.p1 { background: var(--atrament); } .suma .os i.p2 { background: var(--zakreslacz); } .suma .os i.p3 { background: var(--karteczka); }
+
+  .cele { padding: 16px 22px 6px 110px; }
+  .cele h3 { font-family: var(--naglowki); font-weight: 600; font-size: 18px; margin: 0 0 6px; }
+  .cele li { margin: 3px 0; font-size: 15px; }
+  .cele li span { color: var(--grafit-jasny); font-size: 13px; }
+
+  .etap { display: grid; grid-template-columns: 88px 1fr; border-top: 1px solid var(--kratka); position: relative; }
+  .etap .czas { padding: 14px 12px 14px 22px; border-right: 1.5px solid var(--karteczka); }
+  .etap .czas .min { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--atrament); font-size: 15px; }
+  .etap .czas .min em { font-style: normal; border: 1px solid transparent; border-radius: 4px; padding: 0 4px; }
+  .etap .czas small { display: block; font-size: 12px; color: var(--grafit-jasny); margin-top: 3px; line-height: 1.3; }
+  .etap .tresc { padding: 14px 22px 14px 20px; }
+  .etap h4 { font-family: var(--naglowki); font-weight: 600; font-size: 17px; margin: 0 0 2px; display: flex; align-items: center; gap: 10px; }
+  .etap .cel { font-size: 13.5px; color: var(--grafit-jasny); margin: 0 0 6px; }
+  .etap ol { margin: 0; padding-left: 18px; font-size: 15px; }
+  .etap li { margin: 3px 0; }
+  .etap .say { border-left: 3px solid var(--atrament); padding: 3px 0 3px 10px; font-style: italic; margin: 8px 0 2px; font-size: 14.5px; }
+  .znak { font-family: var(--tekst); font-size: 11.5px; font-weight: 700; padding: 2px 7px; border-radius: 0 3px 3px 0; }
+  .znak.p1 { background: var(--atrament); color: var(--biel); } .znak.p2 { background: var(--zakreslacz); } .znak.p3 { background: var(--karteczka); }
+  .narzedzia { position: absolute; right: 16px; top: 12px; display: flex; gap: 8px; }
+  .narzedzia span { font-size: 13px; font-weight: 700; color: var(--atrament); border: 1px solid var(--kratka); border-radius: 5px; padding: 4px 9px; background: var(--biel); }
+
+  /* etap w edycji */
+  .etap.edycja { background: #FBFCFF; box-shadow: inset 0 0 0 2px var(--atrament); }
+  .etap.edycja .min em { border-color: #9AA6BD; background: var(--biel); }
+  .edit { border: 1px solid #B9C4D6; border-radius: 5px; padding: 6px 9px; background: var(--biel); margin: 4px 0; font-size: 15px; }
+  .edit.krok { display: flex; gap: 8px; align-items: baseline; } .edit.krok b { color: var(--grafit-jasny); }
+  .dodaj { font-size: 13px; color: var(--atrament); font-weight: 700; margin: 6px 0 10px; }
+  .edycja-akcje { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+
+  /* poprawka AI */
+  .popraw { position: absolute; right: 16px; top: 46px; width: 340px; background: var(--biel); border: 1px solid #CBD3DF; border-radius: 8px; box-shadow: 0 10px 28px rgba(47,50,55,.16); padding: 14px; z-index: 2; font-size: 14px; }
+  .popraw h5 { font-family: var(--naglowki); font-weight: 600; font-size: 16px; margin: 0 0 6px; }
+  .popraw .uw { border: 1px solid #B9C4D6; border-radius: 5px; padding: 8px 9px; min-height: 52px; color: var(--grafit); margin: 6px 0; }
+  .popraw .szybkie span { display: inline-block; border: 1px solid var(--kratka); border-radius: 12px; padding: 2px 9px; margin: 0 4px 5px 0; font-size: 13px; background: var(--kratka-jasna); }
+  .popraw .dol { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+
+  .etap.rezerwa { background: var(--kratka-jasna); }
+  .etap.rezerwa .czas { border-right-style: dashed; }
+
+  /* zakładki PPP na krawędzi arkusza */
+  .zakladki { position: absolute; left: 100%; top: 56px; display: flex; flex-direction: column; gap: 6px; }
+  .zakladki span { display: block; width: 136px; white-space: nowrap; padding: 7px 10px 7px 12px; font-size: 13px; font-weight: 700; background: var(--kratka); color: var(--grafit); border-radius: 0 5px 5px 0; }
+  .zakladki span small { font-weight: 400; opacity: .85; }
+  .zakladki .p1 { background: var(--atrament); color: var(--biel); width: 148px; }
+  .zakladki .p2 { background: var(--zakreslacz); }
+  .zakladki .p3 { background: var(--karteczka); }
+  .zakladki .przerwa { height: 10px; background: none; padding: 0; }
+
+  .ostrzezenie { margin: 0 22px 0 110px; background: #F9FCE3; border-left: 4px solid var(--zakreslacz); padding: 8px 12px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="opis">
+  <h1>Gotowa lekcja: poprawianie na ekranie</h1>
+  <p>Skrypt to jedna kartka z etapami. Zakładki na prawej krawędzi przenoszą do etapów, jak w PDF-ie. Każdy etap można zmienić ręcznie albo wygenerować od nowa z uwagą. Poniżej jednocześnie: etap Praktyka w edycji ręcznej, etap Produkcja z otwartą poprawką AI i menu druku.</p>
+</div>
+
+<section class="wariant">
+  <div class="okno">
+    <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/lekcje/have-you-ever</span></div>
+    <header class="b-pasek"><div class="logo"><i></i>LessonForge</div><nav><a href="#">Pulpit</a><a class="aktywny" href="#">Lekcje</a><a href="#">Kursy</a><a href="#">Biblioteka <small>wkrótce</small></a></nav><div class="prawo"><span class="limit"><b>4 z 8</b> lekcji w 7 dni</span><span class="limit">Ewa ▾</span></div></header>
+
+    <div class="l-tlo">
+      <div class="l-glowa">
+        <div>
+          <div class="sciezka">Kursy › B1 wtorki, dorośli › lekcja 7</div>
+          <h2>Have you ever…? Doświadczenia z podróży</h2>
+          <div class="meta">Angielski B1 · gramatyka · 60 min · skrypt po polsku · materiały: podręcznik s. 42–44, notatki</div>
+        </div>
+        <div class="akcje">
+          <span class="zapisano">Zapisano</span>
+          <span class="przycisk-cichy">Poprawki: 2 z 10</span>
+          <div class="menu-druk"><span class="przycisk">Drukuj ▾</span>
+            <div class="lista">
+              <div><b>Skrypt lektora</b><small>PDF, 4 strony, z celami i notatkami</small></div>
+              <div><b>Karta ucznia</b><small>PDF po angielsku, bez odpowiedzi</small></div>
+              <div><b>Klucz odpowiedzi</b><small>osobno, tylko dla Ciebie</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="przelacznik"><span class="on">Skrypt lektora</span><span>Karta ucznia</span><span>Klucz</span><span>Notatki</span></div>
+
+      <div class="arkusz">
+        <div class="zakladki">
+          <span>Cele</span>
+          <span>Rozgrzewka <small>5'</small></span>
+          <span>Powtórka <small>7'</small></span>
+          <span class="p1">Prezentacja <small>15'</small></span>
+          <span class="p2">Praktyka <small>10'</small></span>
+          <span class="p3">Produkcja <small>18'</small></span>
+          <span>Podsumowanie <small>5'</small></span>
+          <span class="przerwa"></span>
+          <span>Rezerwa <small>7'</small></span>
+        </div>
+
+        <div class="suma"><span>Czas etapów</span>
+          <span class="os"><i style="width:8.3%"></i><i style="width:11.7%"></i><i class="p1" style="width:25%"></i><i class="p2" style="width:16.7%"></i><i class="p3" style="width:30%"></i><i style="width:8.3%"></i></span>
+          <span class="ok">60 z 60 min</span></div>
+
+        <div class="cele"><h3>Cele lekcji</h3><ol>
+          <li>wybiera Present Perfect albo Past Simple, <b>poprawnie w co najmniej 6 z 8 zdań</b> <span>· sprawdzisz w praktyce</span></li>
+          <li>zadaje pytania Have you ever…? i dopytuje w Past Simple, <b>4 pytania i 2 dodatkowe do każdego Yes</b> <span>· w produkcji</span></li>
+          <li>pisze zdanie w Present Perfect i zdanie w Past Simple, <b>oba poprawne</b> <span>· w podsumowaniu</span></li></ol></div>
+
+        <div class="etap">
+          <div class="czas"><span class="min"><em>15</em> min</span><small>Prezentacja<br>cała grupa</small></div>
+          <div class="tresc">
+            <h4>Dialog Any i Toma: doświadczenie czy konkretny moment? <span class="znak p1">Prezentacja</span></h4>
+            <p class="cel">Cel: odkryć różnicę między Present Perfect a Past Simple</p>
+            <ol><li>Uczniowie czytają dialog z podręcznika (s. 42) i odpowiadają: Where has Tom been?</li><li>Zadaj pytania sprawdzające ze skryptu.</li><li>Narysuj oś czasu: „kiedyś w życiu” to have been, rok 2019 to went.</li></ol>
+            <div class="say">Ana asks: Have you ever been to Lisbon? Is she asking about a specific time?</div>
+          </div>
+          <div class="narzedzia"><span>Edytuj</span><span>Wygeneruj od nowa</span></div>
+        </div>
+
+        <div class="etap edycja">
+          <div class="czas"><span class="min"><em>10</em> min</span><small>Praktyka<br>indywidualnie, pary</small></div>
+          <div class="tresc">
+            <h4>Present Perfect czy Past Simple? <span class="znak p2">Praktyka</span></h4>
+            <div class="edit">Cel: utrwalić wybór czasu w zdaniach o podróżach</div>
+            <div class="edit krok"><b>1.</b> Uczniowie robią ćwiczenie 2 samodzielnie (5 minut).</div>
+            <div class="edit krok"><b>2.</b> Porównują w parach i uzasadniają wybór: czy jest konkretny czas?</div>
+            <div class="edit krok"><b>3.</b> Omów tylko zdania, w których pary się różnią.|</div>
+            <div class="dodaj">+ dodaj krok</div>
+            <div class="edycja-akcje"><span class="wstecz">Anuluj</span><span class="przycisk" style="padding:7px 14px;font-size:14px">Zapisz etap</span></div>
+          </div>
+        </div>
+
+        <div class="etap">
+          <div class="czas"><span class="min"><em>18</em> min</span><small>Produkcja<br>cała sala, pary</small></div>
+          <div class="tresc">
+            <h4>Find someone who… <span class="znak p3">Produkcja</span></h4>
+            <p class="cel">Cel: swobodnie pytać o doświadczenia i dopytywać o szczegóły</p>
+            <ol><li>Uczniowie chodzą po sali z ćwiczeniem 3 i szukają osoby, która odpowie Yes.</li><li>Po każdym Yes zadają 2 pytania w Past Simple.</li><li>W parach opowiadają najciekawszą historię.</li></ol>
+          </div>
+          <div class="narzedzia"><span>Edytuj</span><span style="background:var(--kratka-jasna)">Wygeneruj od nowa</span></div>
+          <div class="popraw">
+            <h5>Nowa wersja etapu Produkcja</h5>
+            <div class="male">Co zmienić? Czas etapu (18 min) zostanie ten sam.</div>
+            <div class="uw">Moja grupa nie lubi chodzić po sali. Zróbmy to w parach przy stolikach.</div>
+            <div class="szybkie"><span>więcej pracy w parach</span><span>krócej</span><span>bez ruchu po sali</span><span>wersja online</span><span>trudniej</span></div>
+            <div class="dol"><span class="male">Zużyje 1 z 8 pozostałych poprawek</span><span class="przycisk" style="padding:7px 14px;font-size:14px">Przygotuj nową wersję</span></div>
+          </div>
+        </div>
+
+        <div class="etap rezerwa">
+          <div class="czas"><span class="min"><em>7</em> min</span><small>Rezerwa<br>gdy zostanie czas</small></div>
+          <div class="tresc">
+            <h4>Zadanie rezerwowe: Kto to napisał?</h4>
+            <ol><li>Każdy zapisuje na karteczce jedno prawdziwe zdanie w Present Perfect.</li><li>Grupa zgaduje autora, zadając pytania w Past Simple.</li></ol>
+          </div>
+          <div class="narzedzia"><span>Edytuj</span><span>Wymień zadanie</span></div>
+        </div>
+        <p class="ostrzezenie" style="margin-top:14px"><b>Gdy zabraknie czasu:</b> skróć ankietę do 4 pytań, a poprawę błędów przenieś na lekcję 8.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

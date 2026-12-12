@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Makieta 5: kurs, logowanie, przygotowywanie lekcji</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="makiety.css">
+<style>
+  .k-tresc { padding: 26px 40px 36px; }
+  .k-glowa { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
+  .k-glowa h2 { font-family: var(--naglowki); font-weight: 600; font-size: 30px; margin: 0; }
+  .k-glowa .meta { color: var(--grafit-jasny); margin-top: 4px; }
+  .k-glowa .poziom { display: inline-block; background: var(--atrament); color: var(--biel); font-weight: 700; padding: 2px 9px; border-radius: 4px; margin-right: 8px; font-size: 15px; }
+  .k-uklad { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; }
+  .ostatnie { background: var(--biel); border: 1px solid var(--kratka); border-left: 4px solid var(--atrament); padding: 16px 20px; margin-bottom: 26px; }
+  .ostatnie .et { font-size: 13px; font-weight: 700; color: var(--atrament); }
+  .ostatnie h3 { font-family: var(--naglowki); font-weight: 600; font-size: 20px; margin: 2px 0 8px; }
+  .ostatnie dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 5px 10px; font-size: 15px; }
+  .ostatnie dt { color: var(--grafit-jasny); }
+  .ostatnie dd { margin: 0; }
+  .lista-lekcji .lekcja .nr { font-family: var(--naglowki); font-weight: 600; color: var(--atrament); margin-right: 8px; }
+  .powt { background: var(--biel); border: 1px solid var(--kratka); padding: 16px 18px; }
+  .powt h3 { font-family: var(--naglowki); font-weight: 600; font-size: 19px; margin: 0 0 4px; }
+  .powt .p { font-size: 14px; color: var(--grafit-jasny); margin: 0 0 12px; }
+  .el { display: grid; grid-template-columns: 1fr auto; align-items: center; border-top: 1px solid var(--kratka); padding: 7px 0; font-size: 15px; }
+  .el .z { font-size: 12.5px; color: var(--grafit-jasny); }
+  .el .oc { display: flex; gap: 6px; }
+  .el .oc span { font-size: 12.5px; font-weight: 700; border: 1px solid var(--kratka); border-radius: 12px; padding: 2px 9px; color: var(--grafit-jasny); background: var(--biel); }
+  .el .oc span.trudne.on { background: var(--karteczka); border-color: var(--karteczka); color: var(--grafit); }
+  .el .oc span.pamieta.on { background: var(--kratka-jasna); border-color: #B9C4D6; color: var(--grafit); }
+  .powt .dol { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .nie-dziennik { margin-top: 14px; font-size: 13px; color: var(--grafit-jasny); }
+
+  .dwa { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .logowanie { display: grid; grid-template-columns: 1fr; place-items: center; padding: 40px 20px 50px; min-height: 470px; background: linear-gradient(var(--kratka-jasna) 1px, transparent 1px) 0 0 / 100% 24px, var(--papier); }
+  .karta-log { width: 360px; background: var(--biel); border: 1px solid var(--kratka); padding: 26px 28px; }
+  .karta-log h2 { font-family: var(--naglowki); font-weight: 600; font-size: 26px; margin: 0 0 4px; }
+  .karta-log .pole-f { margin-top: 12px; }
+  .karta-log label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .karta-log .w { border: 1px solid #B9C4D6; border-radius: 6px; padding: 9px 10px; font-size: 15px; color: var(--grafit-jasny); }
+  .karta-log .przycisk { display: block; text-align: center; margin-top: 16px; }
+  .karta-log .lub { text-align: center; font-size: 13px; color: var(--grafit-jasny); margin: 12px 0 8px; }
+  .karta-log .google { display: block; text-align: center; border: 1.5px solid #B9C4D6; border-radius: 6px; padding: 9px; font-weight: 700; color: var(--grafit); }
+  .karta-log .zmiana { text-align: center; font-size: 14px; margin-top: 14px; }
+
+  .czekanie { padding: 40px 48px; min-height: 470px; display: grid; grid-template-columns: 1fr 230px; gap: 26px; align-items: start; }
+  .czekanie h2 { font-family: var(--naglowki); font-weight: 600; font-size: 24px; margin: 0 0 4px; }
+  .postep { margin-top: 18px; }
+  .postep div { display: flex; gap: 10px; align-items: center; padding: 7px 0; font-size: 15px; color: var(--grafit-jasny); }
+  .postep div b { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #B9C4D6; flex: none; }
+  .postep div.zrobione { color: var(--grafit); }
+  .postep div.zrobione b { background: var(--atrament); border-color: var(--atrament); }
+  .postep div.teraz { color: var(--atrament); font-weight: 700; }
+  .postep div.teraz b { border-color: var(--atrament); border-top-color: transparent; }
+  .mini-plan { background: var(--biel); border: 1px solid var(--kratka); padding: 14px 14px 18px 16px; position: relative; }
+  .mini-plan p { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--atrament); }
+  .mini-plan i { display: block; height: 9px; background: #E8ECF2; margin: 8px 0; border-radius: 2px; }
+  .mini-plan .z { position: absolute; left: 100%; height: 22px; width: 0; animation: wysun 1.2s ease-out forwards; }
+  .mini-plan .z1 { top: 40px; background: var(--atrament); animation-delay: .2s; }
+  .mini-plan .z2 { top: 68px; background: var(--zakreslacz); animation-delay: .7s; }
+  .mini-plan .z3 { top: 96px; background: var(--karteczka); animation-delay: 1.2s; }
+  @keyframes wysun { to { width: 34px; } }
+  @media (prefers-reduced-motion: reduce) { .mini-plan .z { animation: none; width: 34px; } }
+</style>
+</head>
+<body>
+
+<div class="opis">
+  <h1>Kurs, logowanie i czekanie na lekcję</h1>
+  <p>Kurs pokazuje tylko to, czego lektor potrzebuje przed następną lekcją: poziom i co było ostatnio. Bez obecności, ocen i nazwisk, bo to nie e-dziennik.</p>
+</div>
+
+<!-- KURS -->
+<section class="wariant">
+  <div class="wariant-naglowek"><h2>Kurs</h2><span>poziom, ostatnie zajęcia, lekcje po kolei i powtórka</span></div>
+  <div class="okno">
+    <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/kursy/b1-wtorki</span></div>
+    <header class="b-pasek"><div class="logo"><i></i>LessonForge</div><nav><a href="#">Pulpit</a><a href="#">Lekcje</a><a class="aktywny" href="#">Kursy</a><a href="#">Biblioteka <small>wkrótce</small></a></nav><div class="prawo"><span class="limit"><b>4 z 8</b> lekcji w 7 dni</span><span class="limit">Ewa ▾</span></div></header>
+    <div class="k-tresc">
+      <div class="k-glowa">
+        <div><h2>B1 wtorki, dorośli</h2><div class="meta"><span class="poziom">B1</span>Angielski · 8 osób, stacjonarnie · 60 min · cel: podróże</div></div>
+        <div style="display:flex;gap:10px"><span class="przycisk-cichy">Ustawienia kursu</span><span class="przycisk">Przygotuj lekcję 7</span></div>
+      </div>
+      <div class="k-uklad">
+        <div>
+          <div class="ostatnie">
+            <div class="et">Ostatnie zajęcia · lekcja 6</div>
+            <h3>Have you ever…? Doświadczenia z podróży</h3>
+            <dl>
+              <dt>Gramatyka</dt><dd>Present Perfect (doświadczenie) i Past Simple z datą; been / gone</dd>
+              <dt>Słownictwo</dt><dd>flown, lost, eaten, abroad, twice</dd>
+              <dt>Materiały</dt><dd>podręcznik s. 42–44, notatki</dd>
+              <dt>Praca domowa</dt><dd>80–100 słów: „A trip I will never forget”</dd>
+            </dl>
+          </div>
+          <h3 class="sekcja">Lekcje kursu</h3>
+          <div class="lista-lekcji">
+            <div class="lekcja"><div><div class="tytul"><span class="nr">6</span>Have you ever…? Doświadczenia z podróży</div><div class="meta">Present Perfect · 2 grudnia</div></div><span class="status gotowa">Gotowa</span></div>
+            <div class="lekcja"><div><div class="tytul"><span class="nr">5</span>Noclegi i rezerwacje</div><div class="meta">słownictwo: hostel, check in, luggage · 25 listopada</div></div><span class="status gotowa">Gotowa</span></div>
+            <div class="lekcja"><div><div class="tytul"><span class="nr">4</span>Środki transportu</div><div class="meta">słownictwo: delay, platform, return ticket · 18 listopada</div></div><span class="status gotowa">Gotowa</span></div>
+            <p class="male" style="margin-top:8px">Pokaż lekcje 1–3</p>
+          </div>
+        </div>
+        <div>
+          <div class="powt">
+            <h3>Po lekcji 6: jak poszło?</h3>
+            <p class="p">Zaznacz tylko to, co sprawiało kłopot. Wróci już na lekcji 7. Reszta idzie zwykłym rytmem.</p>
+            <div class="el"><div>been / gone<div class="z">z lekcji 6</div></div><div class="oc"><span class="pamieta">pamięta</span><span class="trudne on">kłopot</span></div></div>
+            <div class="el"><div>Have you ever + past participle?<div class="z">z lekcji 6</div></div><div class="oc"><span class="pamieta on">pamięta</span><span class="trudne">kłopot</span></div></div>
+            <div class="el"><div>delay<div class="z">z lekcji 4, powtórka</div></div><div class="oc"><span class="pamieta">pamięta</span><span class="trudne">kłopot</span></div></div>
+            <div class="el"><div>platform<div class="z">z lekcji 4, powtórka</div></div><div class="oc"><span class="pamieta">pamięta</span><span class="trudne">kłopot</span></div></div>
+            <div class="dol"><span class="male">Na lekcji 7 w powtórce: 6 elementów</span><span class="przycisk-cichy">Zapisz</span></div>
+          </div>
+          <p class="nie-dziennik">Bank powtórek: 23 elementy, 9 opanowanych. <span class="wstecz">Zobacz wszystkie</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOWANIE + CZEKANIE -->
+<section class="wariant">
+  <div class="dwa">
+    <div>
+      <div class="wariant-naglowek"><h2>Logowanie</h2><span>z przycisku na stronie głównej</span></div>
+      <div class="okno" style="min-height:0">
+        <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/zaloguj</span></div>
+        <div class="logowanie">
+          <div>
+            <div class="logo" style="justify-content:center;margin-bottom:16px"><i></i>LessonForge</div>
+            <div class="karta-log">
+              <h2>Zaloguj się</h2>
+              <p class="male" style="margin:0">Wróć do swoich lekcji i kursów.</p>
+              <div class="pole-f"><label>E-mail</label><div class="w">ewa@szkola.pl</div></div>
+              <div class="pole-f"><label>Hasło</label><div class="w">••••••••••••</div></div>
+              <span class="przycisk">Zaloguj się</span>
+              <div class="lub">albo</div>
+              <span class="google">Kontynuuj z Google</span>
+              <div class="zmiana">Nie masz konta? <span class="wstecz">Załóż je za darmo</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="wariant-naglowek"><h2>Przygotowywanie lekcji</h2><span>około minuty po kliknięciu</span></div>
+      <div class="okno" style="min-height:0">
+        <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/lekcje/…</span></div>
+        <div class="czekanie">
+          <div>
+            <h2>Przygotowuję lekcję 7 dla grupy B1 wtorki</h2>
+            <p class="male">Zwykle trwa to około minuty. Możesz zamknąć tę stronę: lekcja pojawi się na pulpicie.</p>
+            <div class="postep">
+              <div class="zrobione"><b></b>Czytam materiały: podręcznik s. 42–44, notatki</div>
+              <div class="zrobione"><b></b>Dobieram powtórkę: 5 słów z banku i praca domowa</div>
+              <div class="teraz"><b></b>Układam etapy PPP i cele</div>
+              <div><b></b>Piszę kartę ucznia i klucz</div>
+              <div><b></b>Sprawdzam czas i cele SMART</div>
+            </div>
+          </div>
+          <div class="mini-plan"><p>Plan lekcji</p><i></i><i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:60%"></i><i></i><span class="z z1"></span><span class="z z2"></span><span class="z z3"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="male" style="margin-top:10px">Kroki postępu są przybliżone: model nie raportuje etapów, więc przechodzą w rytmie typowego czasu. Rejestracja wygląda jak logowanie, z polem „Imię”. Logowanie Google pojawi się, gdy podłączymy klucz (krok 10).</p>
+</section>
+
+</body>
+</html>

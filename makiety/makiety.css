@@ -1,0 +1,98 @@
+/* Makiety aplikacji LessonForge. Identyfikacja „Zeszyt z zakładkami”. Tylko do oglądania, bez logiki. */
+:root {
+  --atrament: #2A3B8F;
+  --atrament-ciemny: #1F2C6E;
+  --zakreslacz: #DDF247;
+  --karteczka: #F6A6C6;
+  --papier: #FBFCFE;
+  --kratka: #DCE5F2;
+  --kratka-jasna: #EEF2F9;
+  --grafit: #2F3237;
+  --grafit-jasny: #565C68;
+  --biel: #FFFFFF;
+  --naglowki: "Literata", Georgia, serif;
+  --tekst: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #E9EDF3; color: var(--grafit); font-family: var(--tekst); font-size: 16px; line-height: 1.45; }
+
+/* Strona z wariantami */
+.opis { max-width: 1240px; margin: 0 auto; padding: 32px 24px 8px; }
+.opis h1 { font-family: var(--naglowki); font-weight: 600; font-size: 32px; margin: 0 0 6px; }
+.opis p { margin: 0; color: var(--grafit-jasny); max-width: 70ch; }
+.wariant { max-width: 1240px; margin: 28px auto 40px; padding: 0 24px; }
+.wariant-naglowek { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.wariant-naglowek .litera { font-family: var(--naglowki); font-size: 28px; color: var(--atrament); font-weight: 600; }
+.wariant-naglowek h2 { font-family: var(--naglowki); font-weight: 600; font-size: 22px; margin: 0; }
+.wariant-naglowek span { color: var(--grafit-jasny); font-size: 15px; }
+.wariant .plusy { display: flex; gap: 32px; margin-top: 10px; font-size: 14px; color: var(--grafit-jasny); }
+.wariant .plusy b { color: var(--grafit); }
+
+/* Okno aplikacji */
+.okno { background: var(--papier); border: 1px solid #CBD3DF; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 0 #CBD3DF; min-height: 600px; }
+.okno-pasek { height: 30px; background: #F1F3F7; border-bottom: 1px solid #DDE2EA; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+.okno-pasek i { width: 10px; height: 10px; border-radius: 50%; background: #D3D8E0; display: block; }
+.okno-pasek span { margin-left: 14px; font-size: 12px; color: #7A808B; }
+
+/* Wspólne elementy */
+.logo { font-family: var(--naglowki); font-weight: 600; font-size: 19px; color: var(--grafit); display: flex; align-items: center; gap: 8px; }
+.logo i { width: 14px; height: 18px; border: 2px solid var(--atrament); border-radius: 2px; position: relative; display: inline-block; }
+.logo i::after { content: ""; position: absolute; right: -7px; top: 3px; width: 6px; height: 6px; background: var(--zakreslacz); }
+.przycisk { display: inline-block; background: var(--atrament); color: var(--biel); font-weight: 700; padding: 11px 20px; border-radius: 6px; font-size: 16px; }
+.przycisk-cichy { display: inline-block; border: 1.5px solid var(--atrament); color: var(--atrament); font-weight: 700; padding: 7px 14px; border-radius: 6px; font-size: 14px; background: var(--biel); }
+.male { font-size: 13px; color: var(--grafit-jasny); }
+h3.sekcja { font-family: var(--naglowki); font-weight: 600; font-size: 19px; margin: 0 0 10px; }
+.limit { font-size: 14px; color: var(--grafit-jasny); }
+.limit b { color: var(--grafit); }
+.pasek-limitu { height: 6px; background: var(--kratka); border-radius: 3px; width: 140px; display: inline-block; vertical-align: middle; margin-left: 8px; overflow: hidden; }
+.pasek-limitu b { display: block; height: 100%; width: 37.5%; background: var(--atrament); }
+
+.kurs { border-top: 1px solid var(--kratka); padding: 12px 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; }
+.kurs:first-of-type { border-top: 1.5px solid var(--grafit); }
+.kurs .nazwa { font-weight: 700; }
+.kurs .nast { font-size: 14px; color: var(--grafit-jasny); }
+.kurs .nast mark { background: var(--zakreslacz); color: var(--grafit); padding: 0 3px; }
+.kurs .po-lekcji { grid-column: 1 / -1; font-size: 14px; color: var(--atrament); font-weight: 600; }
+
+.lekcja { border-top: 1px solid var(--kratka); padding: 11px 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; }
+.lekcja:first-of-type { border-top: 1.5px solid var(--grafit); }
+.lekcja .tytul { font-weight: 600; }
+.lekcja .meta { font-size: 13px; color: var(--grafit-jasny); }
+.status { font-size: 13px; font-weight: 700; color: var(--grafit-jasny); align-self: center; }
+.status.gotowa { color: #2C6B3F; }
+.status.trwa { color: var(--atrament); }
+
+/* A: boczne menu */
+.a-uklad { display: grid; grid-template-columns: 220px 1fr; min-height: 570px; }
+.a-menu { border-right: 1px solid var(--kratka); padding: 20px 14px; background: var(--biel); }
+.a-menu .logo { margin: 0 6px 26px; }
+.a-menu a { display: block; padding: 9px 12px; border-radius: 6px; color: var(--grafit); text-decoration: none; font-weight: 600; margin-bottom: 2px; }
+.a-menu a.aktywny { background: var(--kratka-jasna); color: var(--atrament); box-shadow: inset 3px 0 0 var(--atrament); }
+.a-menu a small { font-weight: 400; color: var(--grafit-jasny); }
+.a-menu .dol { margin-top: 140px; padding: 0 12px; }
+.a-tresc { padding: 28px 36px; }
+.a-gora { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+.a-gora h2 { font-family: var(--naglowki); font-weight: 600; font-size: 30px; margin: 0; }
+.dwie-kolumny { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; }
+
+/* B: górny pasek */
+.b-pasek { display: flex; align-items: center; gap: 30px; padding: 14px 32px; border-bottom: 1px solid var(--kratka); background: var(--biel); }
+.b-pasek nav { display: flex; gap: 4px; }
+.b-pasek nav a { padding: 8px 12px; color: var(--grafit); text-decoration: none; font-weight: 600; font-size: 15px; border-bottom: 3px solid transparent; }
+.b-pasek nav a.aktywny { color: var(--atrament); border-bottom-color: var(--atrament); }
+.b-pasek nav a small { color: var(--grafit-jasny); font-weight: 400; }
+.b-pasek .prawo { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+.b-tresc { padding: 30px 40px; }
+.b-start { display: flex; align-items: center; justify-content: space-between; background: var(--biel); border: 1px solid var(--kratka); border-left: 4px solid var(--atrament); padding: 18px 22px; margin-bottom: 30px; }
+.b-start h2 { font-family: var(--naglowki); font-weight: 600; font-size: 24px; margin: 0 0 2px; }
+
+/* C: segregator z zakładkami */
+.c-tlo { padding: 22px 120px 28px 32px; background: linear-gradient(var(--kratka-jasna) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--kratka-jasna) 1px, transparent 1px) 0 0 / 24px 100%, #F6F8FB; min-height: 570px; }
+.c-gora { display: flex; align-items: center; justify-content: space-between; margin: 0 0 16px; padding-right: 0; }
+.c-kartka { position: relative; background: var(--biel); border: 1px solid var(--kratka); box-shadow: 0 1px 2px rgba(47,50,55,.06); padding: 30px 40px 34px 92px; min-height: 480px; }
+.c-kartka::before { content: ""; position: absolute; left: 64px; top: 0; bottom: 0; width: 1.5px; background: var(--karteczka); opacity: .8; }
+.c-zakladki { position: absolute; left: 100%; top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.c-zakladki a { display: block; width: 112px; padding: 10px 12px 10px 14px; text-decoration: none; color: var(--grafit); font-weight: 700; font-size: 14px; background: var(--kratka); border-radius: 0 6px 6px 0; }
+.c-zakladki a.aktywny { background: var(--atrament); color: var(--biel); width: 124px; }
+.c-zakladki a small { display: block; font-weight: 400; font-size: 11px; opacity: .8; }
+.c-kartka h2 { font-family: var(--naglowki); font-weight: 600; font-size: 30px; margin: 0 0 4px; }

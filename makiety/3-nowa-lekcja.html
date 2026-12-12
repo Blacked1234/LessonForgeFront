@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Makieta 3: nowa lekcja</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="makiety.css">
+<style>
+  .kreator { display: grid; grid-template-columns: 1fr 330px; gap: 36px; padding: 26px 40px 34px; }
+  .kroki { display: flex; gap: 0; margin-bottom: 22px; border-bottom: 1px solid var(--kratka); }
+  .kroki span { padding: 8px 16px 10px 0; margin-right: 22px; font-weight: 600; color: var(--grafit-jasny); font-size: 15px; border-bottom: 3px solid transparent; }
+  .kroki span b { font-family: var(--naglowki); color: inherit; margin-right: 6px; }
+  .kroki span.teraz { color: var(--atrament); border-bottom-color: var(--atrament); }
+  .kroki span.zrobione { color: var(--grafit); }
+  .kreator h2 { font-family: var(--naglowki); font-weight: 600; font-size: 26px; margin: 0 0 4px; }
+  .kreator .wstep { color: var(--grafit-jasny); margin: 0 0 18px; }
+
+  .wybor-kursu { display: grid; gap: 10px; }
+  .kurs-opcja { border: 1.5px solid var(--kratka); background: var(--biel); border-radius: 8px; padding: 14px 16px; display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 12px; align-items: start; }
+  .kurs-opcja .radio { width: 18px; height: 18px; border: 2px solid var(--grafit-jasny); border-radius: 50%; margin-top: 3px; }
+  .kurs-opcja.wybrany { border-color: var(--atrament); box-shadow: inset 4px 0 0 var(--atrament); }
+  .kurs-opcja.wybrany .radio { border-color: var(--atrament); background: radial-gradient(var(--atrament) 45%, transparent 50%); }
+  .kurs-opcja .n { font-weight: 700; }
+  .kurs-opcja .d { grid-column: 2; font-size: 14px; color: var(--grafit-jasny); }
+  .kurs-opcja .p { font-size: 13px; color: var(--grafit-jasny); text-align: right; }
+  .kurs-opcja.inny { border-style: dashed; }
+  .dalej { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
+  .wstecz { color: var(--atrament); font-weight: 700; }
+
+  /* podsumowanie po prawej: kartka planu, która się wypełnia */
+  .kartka-planu { background: var(--biel); border: 1px solid var(--kratka); padding: 18px 20px 20px 34px; position: relative; font-size: 14px; align-self: start; }
+  .kartka-planu::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 1.5px; background: var(--karteczka); opacity: .8; }
+  .kartka-planu .et { font-weight: 700; color: var(--atrament); font-size: 12.5px; }
+  .kartka-planu h4 { font-family: var(--naglowki); font-weight: 600; font-size: 18px; margin: 2px 0 10px; }
+  .kartka-planu dl { margin: 0; display: grid; grid-template-columns: 92px 1fr; gap: 5px 8px; }
+  .kartka-planu dt { color: var(--grafit-jasny); }
+  .kartka-planu dd { margin: 0; font-weight: 600; }
+  .kartka-planu dd.puste { color: #A3A9B3; font-weight: 400; }
+  .kartka-planu .powtorka { margin-top: 12px; border-top: 1px solid var(--kratka); padding-top: 10px; }
+  .kartka-planu .powtorka span { display: inline-block; background: var(--zakreslacz); padding: 1px 6px; margin: 3px 4px 0 0; font-size: 13px; }
+
+  /* krok 2: materiały */
+  .upuszczanie { border: 2px dashed #B9C4D6; border-radius: 8px; padding: 16px; text-align: center; color: var(--grafit-jasny); background: var(--biel); margin-bottom: 16px; }
+  .upuszczanie b { color: var(--atrament); }
+  .plik { background: var(--biel); border: 1px solid var(--kratka); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+  .plik-gora { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .plik-gora .n { font-weight: 700; }
+  .plik-gora .m { font-size: 13px; color: var(--grafit-jasny); }
+  .strony { display: flex; gap: 8px; overflow: hidden; }
+  .strona { width: 62px; flex: none; text-align: center; font-size: 12px; color: var(--grafit-jasny); }
+  .strona i { display: block; height: 80px; border: 1px solid var(--kratka); background: repeating-linear-gradient(#fff 0 9px, #E4E9F1 9px 10px); margin-bottom: 3px; position: relative; }
+  .strona i::before { content: ""; position: absolute; left: 8px; right: 8px; top: 8px; height: 8px; background: #CDD5E1; }
+  .strona.wybrana i { outline: 3px solid var(--atrament); outline-offset: -1px; }
+  .strona.wybrana { color: var(--atrament); font-weight: 700; }
+  .strona.w-zakresie i { background-color: #F8FCD9; }
+  .zakres { margin-top: 10px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .zakres .pole-s { border: 1px solid #B9C4D6; border-radius: 5px; padding: 4px 10px; background: var(--biel); font-weight: 700; }
+  .licznik { display: flex; gap: 22px; font-size: 14px; margin: 4px 0 12px; }
+  .licznik b { color: var(--grafit); }
+  .licznik .ok { color: #2C6B3F; font-weight: 700; }
+  .zdjecie i { background: #E9ECF1; }
+  .zdjecie i::before { background: #C9D0DB; top: 20px; height: 26px; }
+
+  /* krok 3: opis zajęć */
+  .formularz { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .pole-f label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .pole-f .w { border: 1px solid #B9C4D6; border-radius: 6px; padding: 8px 10px; background: var(--biel); font-size: 15px; }
+  .pole-f .podp { font-size: 12.5px; color: var(--grafit-jasny); margin-top: 3px; }
+  .pole-f.szer { grid-column: 1 / -1; }
+  .chips span { display: inline-block; border: 1px solid #B9C4D6; border-radius: 6px; padding: 5px 10px; margin: 0 6px 6px 0; font-size: 14px; background: var(--biel); }
+  .chips span.on { background: var(--atrament); border-color: var(--atrament); color: var(--biel); font-weight: 700; }
+  .podpowiedz { background: #F9FCE3; border-left: 4px solid var(--zakreslacz); padding: 8px 12px; font-size: 14px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+
+<div class="opis">
+  <h1>Nowa lekcja: od kursu do gotowego planu</h1>
+  <p>Kolejność według Twojej odpowiedzi: najpierw grupa, potem materiały, na końcu szczegóły zajęć. Po prawej kartka planu wypełnia się z każdym krokiem. Z przycisku „Lekcja 7” na pulpicie kreator startuje od razu od kroku 2, z wybranym kursem.</p>
+</div>
+
+<!-- KROK 1 -->
+<section class="wariant">
+  <div class="wariant-naglowek"><span class="litera">1</span><h2>Dla kogo</h2><span>kurs podpowiada język, poziom, grupę, cel i powtórkę</span></div>
+  <div class="okno">
+    <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/lekcje/nowa</span></div>
+    <header class="b-pasek"><div class="logo"><i></i>LessonForge</div><nav><a href="#">Pulpit</a><a class="aktywny" href="#">Lekcje</a><a href="#">Kursy</a><a href="#">Biblioteka <small>wkrótce</small></a></nav><div class="prawo"><span class="limit"><b>3 z 8</b> lekcji w 7 dni</span><span class="limit">Ewa ▾</span></div></header>
+    <div class="kreator">
+      <div>
+        <div class="kroki"><span class="teraz"><b>1</b>Dla kogo</span><span><b>2</b>Materiały</span><span><b>3</b>Zajęcia</span></div>
+        <h2>Dla której grupy przygotowujesz lekcję?</h2>
+        <p class="wstep">Kurs uzupełni resztę za Ciebie: język, poziom, grupę, cel kursantów i słowa do powtórki.</p>
+        <div class="wybor-kursu">
+          <div class="kurs-opcja wybrany"><span class="radio"></span><span class="n">B1 wtorki, dorośli</span><span class="p">lekcja 7</span><span class="d">Angielski B1 · 8 osób, stacjonarnie · cel: podróże · 5 słów w powtórce</span></div>
+          <div class="kurs-opcja"><span class="radio"></span><span class="n">A2 młodzież, czwartki</span><span class="p">lekcja 3</span><span class="d">Niemiecki A2 · 12 osób · cel: szkoła · 3 słowa w powtórce</span></div>
+          <div class="kurs-opcja"><span class="radio"></span><span class="n">Marta, 1:1 online</span><span class="p">lekcja 12</span><span class="d">Angielski B2 · cel: egzamin B2 First · 8 słów w powtórce</span></div>
+          <div class="kurs-opcja inny"><span class="radio"></span><span class="n">Nowy kurs</span><span class="p"></span><span class="d">Załóż grupę teraz; zapiszemy ją na następne lekcje</span></div>
+          <div class="kurs-opcja inny"><span class="radio"></span><span class="n">Pojedyncza lekcja, bez kursu</span><span class="p"></span><span class="d">Na zastępstwo albo próbne zajęcia; powtórka będzie ogólna</span></div>
+        </div>
+        <div class="dalej"><span class="wstecz">Anuluj</span><span class="przycisk">Dalej: materiały</span></div>
+      </div>
+      <aside class="kartka-planu">
+        <div class="et">Plan lekcji</div><h4>B1 wtorki, lekcja 7</h4>
+        <dl><dt>Język</dt><dd>Angielski B1</dd><dt>Grupa</dt><dd>8 dorosłych, stacjonarnie</dd><dt>Cel</dt><dd>podróże</dd><dt>Czas</dt><dd>60 min</dd><dt>Materiały</dt><dd class="puste">jeszcze nie wybrane</dd><dt>Temat</dt><dd class="puste">po materiałach</dd></dl>
+        <div class="powtorka"><div class="et">W powtórce (bank kursu)</div><span>hostel</span><span>check in</span><span>luggage</span><span>delay</span><span>platform</span><div class="male" style="margin-top:6px">+ praca domowa z lekcji 6</div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- KROK 2 -->
+<section class="wariant">
+  <div class="wariant-naglowek"><span class="litera">2</span><h2>Materiały</h2><span>pliki, wybór stron, licznik limitu planu</span></div>
+  <div class="okno">
+    <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/lekcje/nowa</span></div>
+    <header class="b-pasek"><div class="logo"><i></i>LessonForge</div><nav><a href="#">Pulpit</a><a class="aktywny" href="#">Lekcje</a><a href="#">Kursy</a><a href="#">Biblioteka <small>wkrótce</small></a></nav><div class="prawo"><span class="limit"><b>3 z 8</b> lekcji w 7 dni</span><span class="limit">Ewa ▾</span></div></header>
+    <div class="kreator">
+      <div>
+        <div class="kroki"><span class="zrobione"><b>1</b>Dla kogo</span><span class="teraz"><b>2</b>Materiały</span><span><b>3</b>Zajęcia</span></div>
+        <h2>Z czego przygotować lekcję?</h2>
+        <p class="wstep">Zdjęcia stron, kserówki, PDF-y albo notatki. Z długiego PDF-u zaznacz tylko strony na te zajęcia.</p>
+        <div class="upuszczanie">Przeciągnij pliki tutaj albo <b>wybierz z komputera</b> · PDF, JPG, PNG, WebP · możesz też użyć plików z ostatnich 30 dni</div>
+        <div class="licznik"><span>Pliki: <b>2 z 6</b></span><span>Strony: <b>4 z 15</b></span><span class="ok">Mieści się w planie Standard</span></div>
+        <div class="plik">
+          <div class="plik-gora"><span class="n">English File B1, Student's Book.pdf</span><span class="m">120 stron · wybrane 42–44 · <span class="wstecz">usuń</span></span></div>
+          <div class="strony">
+            <span class="strona"><i></i>40</span><span class="strona"><i></i>41</span>
+            <span class="strona wybrana w-zakresie"><i></i>42</span><span class="strona wybrana w-zakresie"><i></i>43</span><span class="strona wybrana w-zakresie"><i></i>44</span>
+            <span class="strona"><i></i>45</span><span class="strona"><i></i>46</span><span class="strona"><i></i>47</span><span class="strona"><i></i>48</span>
+          </div>
+          <div class="zakres">Strony od <span class="pole-s">42</span> do <span class="pole-s">44</span> <span class="male">albo kliknij miniatury</span></div>
+        </div>
+        <div class="plik">
+          <div class="plik-gora"><span class="n">notatki-lekcja6.jpg</span><span class="m">zdjęcie · 1 strona · <span class="wstecz">usuń</span></span></div>
+          <div class="strony"><span class="strona wybrana zdjecie"><i></i>zdjęcie</span></div>
+        </div>
+        <div class="dalej"><span class="wstecz">Wstecz</span><span class="przycisk">Dalej: zajęcia</span></div>
+      </div>
+      <aside class="kartka-planu">
+        <div class="et">Plan lekcji</div><h4>B1 wtorki, lekcja 7</h4>
+        <dl><dt>Język</dt><dd>Angielski B1</dd><dt>Grupa</dt><dd>8 dorosłych, stacjonarnie</dd><dt>Cel</dt><dd>podróże</dd><dt>Czas</dt><dd>60 min</dd><dt>Materiały</dt><dd>podręcznik s. 42–44, notatki</dd><dt>Temat</dt><dd class="puste">czytamy materiały…</dd></dl>
+        <div class="powtorka"><div class="et">W powtórce (bank kursu)</div><span>hostel</span><span>check in</span><span>luggage</span><span>delay</span><span>platform</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- KROK 3 -->
+<section class="wariant">
+  <div class="wariant-naglowek"><span class="litera">3</span><h2>Zajęcia</h2><span>podpowiedzi z materiałów do zatwierdzenia, reszta z kursu</span></div>
+  <div class="okno">
+    <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/lekcje/nowa</span></div>
+    <header class="b-pasek"><div class="logo"><i></i>LessonForge</div><nav><a href="#">Pulpit</a><a class="aktywny" href="#">Lekcje</a><a href="#">Kursy</a><a href="#">Biblioteka <small>wkrótce</small></a></nav><div class="prawo"><span class="limit"><b>3 z 8</b> lekcji w 7 dni</span><span class="limit">Ewa ▾</span></div></header>
+    <div class="kreator">
+      <div>
+        <div class="kroki"><span class="zrobione"><b>1</b>Dla kogo</span><span class="zrobione"><b>2</b>Materiały</span><span class="teraz"><b>3</b>Zajęcia</span></div>
+        <h2>Jaka to będzie lekcja?</h2>
+        <div class="podpowiedz">Na podstawie materiałów proponujemy temat, gramatykę i słownictwo. Popraw, jeśli trzeba.</div>
+        <div class="formularz">
+          <div class="pole-f szer"><label>Temat</label><div class="w">Have you ever…? Doświadczenia z podróży</div></div>
+          <div class="pole-f"><label>Gramatyka</label><div class="w">present perfect (experience), been / gone</div></div>
+          <div class="pole-f"><label>Słownictwo</label><div class="w">flown, lost, eaten, abroad, twice</div></div>
+          <div class="pole-f szer"><label>Typ lekcji</label><div class="chips"><span class="on">Gramatyka</span><span>Słownictwo</span><span>Mówienie</span><span>Czytanie</span><span>Słuchanie</span><span>Pisanie</span><span>Egzamin</span><span>Mieszana</span></div></div>
+          <div class="pole-f"><label>Czas</label><div class="chips"><span>45</span><span class="on">60</span><span>90</span><span>inny</span></div><div class="podp">domyślnie z kursu</div></div>
+          <div class="pole-f"><label>Język skryptu</label><div class="chips"><span class="on">Polski</span><span>Angielski</span></div><div class="podp">karta ucznia zawsze po angielsku</div></div>
+          <div class="pole-f szer"><label>Cel kursantów na tę lekcję</label><div class="w">Podróże (z kursu) <span class="male">· zmień tylko dla tej lekcji</span></div></div>
+        </div>
+        <div class="dalej"><span class="wstecz">Wstecz</span><span><span class="limit" style="margin-right:14px">Zużyje 1 z 5 pozostałych lekcji</span><span class="przycisk">Przygotuj lekcję</span></span></div>
+      </div>
+      <aside class="kartka-planu">
+        <div class="et">Plan lekcji</div><h4>Have you ever…? Doświadczenia z podróży</h4>
+        <dl><dt>Kurs</dt><dd>B1 wtorki, lekcja 7</dd><dt>Język</dt><dd>Angielski B1, gramatyka</dd><dt>Grupa</dt><dd>8 dorosłych, stacjonarnie</dd><dt>Cel</dt><dd>podróże</dd><dt>Czas</dt><dd>60 min, skrypt po polsku</dd><dt>Materiały</dt><dd>podręcznik s. 42–44, notatki</dd></dl>
+        <div class="powtorka"><div class="et">W powtórce (bank kursu)</div><span>hostel</span><span>check in</span><span>luggage</span><span>delay</span><span>platform</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

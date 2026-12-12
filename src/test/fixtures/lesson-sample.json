@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "title": "Have you ever…? Doświadczenia z podróży: Present Perfect i Past Simple",
+    "objectives": [
+      {
+        "canDo": "wybiera Present Perfect (doświadczenie bez daty) albo Past Simple (konkretny, zakończony moment) w zdaniach o podróżach",
+        "criterion": "poprawnie w co najmniej 6 z 8 zdań ćwiczenia 2",
+        "checkedInStage": "CONTROLLED_PRACTICE"
+      },
+      {
+        "canDo": "zadaje pytania Have you ever…? i dopytuje o szczegóły w Past Simple",
+        "criterion": "co najmniej 4 pytania Have you ever…? i 2 pytania dodatkowe do każdej odpowiedzi Yes",
+        "checkedInStage": "PRODUCTION"
+      },
+      {
+        "canDo": "pisze o sobie zdanie w Present Perfect z imiesłowem z lekcji i zdanie w Past Simple z określeniem czasu",
+        "criterion": "oba zdania poprawne gramatycznie",
+        "checkedInStage": "WRAP_UP"
+      }
+    ],
+    "grammar": [
+      "Present Perfect: doświadczenie bez daty (have/has + past participle)",
+      "pytania Have you ever…? i krótkie odpowiedzi",
+      "Past Simple z określeniem czasu (in 2019, last summer, two years ago)",
+      "been vs gone"
+    ],
+    "vocabulary": ["been", "gone", "eaten", "seen", "flown", "lost", "never", "ever", "twice"],
+    "materialsNeeded": [
+      "karta ucznia (1 egzemplarz na osobę)",
+      "tablica i 2 kolory pisaków do osi czasu",
+      "karteczki na zdania na wyjście",
+      "nagranie dialogu z podręcznika (opcjonalnie)"
+    ],
+    "sourceRefs": ["Plik 1: unit5.pdf, Unit 5 „Travel stories”, ćwiczenia 1–2"]
+  },
+  "stages": [
+    {
+      "key": "WARM_UP",
+      "title": "Rozmowa o ostatnich wyjazdach",
+      "durationMin": 5,
+      "aim": "nastawić grupę na temat podróży i usłyszeć, jak uczniowie mówią dziś o przeszłości",
+      "interaction": "pary, potem cała grupa",
+      "teacherSteps": [
+        "Zapisz na tablicy pytania ze skryptu.",
+        "Pary rozmawiają przez 2 minuty.",
+        "Zbierz 2–3 odpowiedzi. Zapisuj na boku tablicy zdania z been i went, ale jeszcze ich nie poprawiaj: wrócisz do nich w prezentacji."
+      ],
+      "teacherScript": "Where did you go on your last holiday? What is the most interesting place you know in Europe?"
+    },
+    {
+      "key": "RECALL",
+      "title": "Praca domowa i słowa z poprzednich lekcji",
+      "durationMin": 7,
+      "aim": "sprawdzić pracę domową i powtórzyć słowa, które bank powtórek wyznaczył na dziś",
+      "interaction": "pary, cała grupa",
+      "teacherSteps": [
+        "Pary porównują 6 zdań z pracy domowej o transporcie i noclegach. Zbierz 2 najczęstsze błędy i omów je na forum.",
+        "Gra „Opisz, nie nazywaj”: jedna osoba opisuje słowo po angielsku, druga zgaduje. Słowa: hostel, check in, luggage, delay, platform.",
+        "Przy każdym słowie poproś o jedno zdanie z własnego doświadczenia. To naturalny pomost do Present Perfect."
+      ],
+      "teacherScript": "It's a cheap place where you sleep in a room with other travellers. What is it?"
+    },
+    {
+      "key": "PRESENTATION",
+      "title": "Dialog Any i Toma: doświadczenie czy konkretny moment?",
+      "durationMin": 15,
+      "aim": "odkryć różnicę między Present Perfect (doświadczenie bez daty) a Past Simple (zakończony moment w przeszłości)",
+      "interaction": "cała grupa",
+      "teacherSteps": [
+        "Uczniowie czytają albo słuchają dialogu z Pliku 1 (ćwiczenie 1) i odpowiadają na pytanie: Where has Tom been?",
+        "Zadaj pytania sprawdzające ze skryptu, jedno po drugim.",
+        "Narysuj oś czasu: długa strzałka „kiedyś w życiu, bez daty” to have been; punkt z napisem 2019 to went.",
+        "Zapisz wzór: have/has + past participle; Have you ever + past participle?; Yes, I have. / No, I haven't. / No, never.",
+        "Uzupełnijcie razem tabelę imiesłowów (ćwiczenie 1 na karcie ucznia). Dopiszcie flown i lost.",
+        "Wróć do zdań z rozgrzewki i poproście grupę o poprawki.",
+        "Wymowa: słaba forma /həv/ i skrót I've. Najpierw chóralnie, potem pojedynczo."
+      ],
+      "teacherScript": "Ana asks: Have you ever been to Lisbon? Is she asking about a specific time? (No.) Tom says: I went there in 2019. Do we know when? (Yes.) Is 2019 finished? (Yes.) So, which tense do we use with a finished time?",
+      "studentTask": "Ćwiczenie 1",
+      "answerKey": "been / gone, eaten, seen, flown, lost, been"
+    },
+    {
+      "key": "CONTROLLED_PRACTICE",
+      "title": "Present Perfect czy Past Simple?",
+      "durationMin": 10,
+      "aim": "utrwalić wybór czasu w zdaniach o podróżach",
+      "interaction": "indywidualnie, potem pary",
+      "teacherSteps": [
+        "Uczniowie robią ćwiczenie 2 samodzielnie (5 minut).",
+        "Porównują odpowiedzi w parach i uzasadniają wybór jednym pytaniem: czy w zdaniu jest konkretny czas?",
+        "Omów na forum tylko zdania, w których pary się różnią. Przy każdym błędzie wracaj do osi czasu."
+      ],
+      "studentTask": "Ćwiczenie 2",
+      "answerKey": "1 went, 2 Have you ever eaten, 3 have never flown, 4 lost, 5 Did you see, 6 has been, 7 stayed, 8 have never missed",
+      "differentiation": "Szybsze osoby przerabiają 3 zdania tak, żeby zmienić czas: dodają albo usuwają określenie czasu. Wolniejsze najpierw podkreślają w każdym zdaniu określenie czasu, a dopiero potem wybierają formę."
+    },
+    {
+      "key": "PRODUCTION",
+      "title": "Find someone who…",
+      "durationMin": 18,
+      "aim": "swobodnie pytać o doświadczenia z podróży i dopytywać o szczegóły",
+      "interaction": "cała sala, potem pary",
+      "teacherSteps": [
+        "Każdy dostaje ćwiczenie 3. Uczniowie chodzą po sali i szukają osoby, która odpowie Yes (8 minut).",
+        "Po każdym Yes zadają co najmniej 2 pytania w Past Simple i notują odpowiedzi w tabeli.",
+        "W parach opowiadają najciekawszą historię, którą usłyszeli (4 minuty). 2–3 osoby opowiadają ją całej grupie.",
+        "W trakcie zapisuj błędy na tablicy bez nazwisk. Na koniec 3 minuty wspólnej poprawy."
+      ],
+      "teacherScript": "Have you ever lost something on holiday? — Yes, I have. — What did you lose? Where were you? What did you do?",
+      "studentTask": "Ćwiczenie 3",
+      "differentiation": "Szybsze osoby dopisują 2 własne pytania Have you ever…? Wolniejsze dostają pasek z gotowymi pytaniami dodatkowymi: When was it? Where were you? Who were you with? What happened?"
+    },
+    {
+      "key": "WRAP_UP",
+      "title": "Zdania na wyjście i praca domowa",
+      "durationMin": 5,
+      "aim": "sprawdzić cel 3 i zadać pracę domową",
+      "interaction": "indywidualnie",
+      "teacherSteps": [
+        "Każdy pisze na karteczce 2 zdania o sobie: jedno w Present Perfect z imiesłowem z dzisiejszej lekcji, jedno w Past Simple z określeniem czasu.",
+        "Zbierz karteczki i przejrzyj je przed lekcją 7. Powtarzające się błędy trafią do powtórki.",
+        "Zadaj pracę domową z karty ucznia."
+      ]
+    }
+  ],
+  "reserveTask": {
+    "title": "Kto to napisał?",
+    "durationMin": 7,
+    "aim": "dodatkowa praktyka pytań w Present Perfect i Past Simple bez nowych materiałów",
+    "teacherSteps": [
+      "Każdy zapisuje na karteczce jedno prawdziwe zdanie o sobie w Present Perfect, np. I have slept in a tent.",
+      "Zbierz i przetasuj karteczki, a potem czytaj je po kolei.",
+      "Grupa zgaduje autora. Żeby zgadnąć, trzeba zadać podejrzanej osobie 2 pytania w Past Simple: When did you…? Where…?"
+    ]
+  },
+  "timeSavers": [
+    { "stageKey": "RECALL", "tip": "Sprawdź tylko 3 zdania z pracy domowej, a resztę zbierz do poprawy na piśmie." },
+    { "stageKey": "PRODUCTION", "tip": "Skróć ankietę do 4 pytań i pomiń opowiadanie dla całej grupy. Wspólną poprawę błędów przenieś na początek lekcji 7." }
+  ],
+  "homework": {
+    "task": "Write 80–100 words about a trip you will never forget. Use at least 3 sentences in the Present Perfect and 3 in the Past Simple, and at least 2 of these words: luggage, delay, check in, platform, hostel."
+  },
+  "studentHandout": {
+    "title": "Have you ever…? Travel experiences",
+    "exercises": [
+      {
+        "instruction": "Complete the past participles.",
+        "items": [
+          "go – went – __________",
+          "eat – ate – __________",
+          "see – saw – __________",
+          "fly – flew – __________",
+          "lose – lost – __________",
+          "be – was / were – __________"
+        ],
+        "answerKey": ["been / gone", "eaten", "seen", "flown", "lost", "been"]
+      },
+      {
+        "instruction": "Present Perfect or Past Simple? Choose the correct form.",
+        "items": [
+          "I (have been / went) to Lisbon in 2019.",
+          "(Have you ever eaten / Did you ever eat) octopus?",
+          "We (have never flown / never flew) with a budget airline.",
+          "She (has lost / lost) her luggage on the way back last summer.",
+          "(Have you seen / Did you see) the Northern Lights when you were in Norway?",
+          "My brother (has been / went) to Japan twice.",
+          "They (have stayed / stayed) in a hostel last weekend.",
+          "I (have never missed / never missed) a flight in my life."
+        ],
+        "answerKey": [
+          "went",
+          "Have you ever eaten",
+          "have never flown",
+          "lost",
+          "Did you see",
+          "has been",
+          "stayed",
+          "have never missed"
+        ]
+      },
+      {
+        "instruction": "Find someone who has… Ask: Have you ever…? If the answer is Yes, ask two more questions (When? Where? What happened?).",
+        "items": [
+          "been to another continent",
+          "missed a train or a flight",
+          "lost something on holiday",
+          "eaten something unusual abroad",
+          "travelled alone",
+          "slept in a hostel"
+        ],
+        "answerKey": []
+      }
+    ]
+  },
+  "teacherNotes": {
+    "anticipatedProblems": [
+      {
+        "problem": "I have been in Lisbon last year. Present Perfect z zakończonym czasem przeszłym.",
+        "response": "Wróć do osi czasu. Zapisz regułę: last year, in 2019, ago, yesterday = Past Simple. Poproś ucznia, żeby sam wskazał określenie czasu."
+      },
+      {
+        "problem": "Did you ever eat…? zamiast Have you ever eaten…? Kalka z polskiego „Czy kiedyś jadłeś…?”.",
+        "response": "Pokaż, że po polsku oba pytania brzmią tak samo, a po angielsku „kiedyś w życiu” bez daty to Present Perfect. Przećwicz 3 pytania chóralnie."
+      },
+      {
+        "problem": "She has gone to Japan czy She has been to Japan?",
+        "response": "Gone: wciąż tam jest. Been: była i wróciła. Narysuj dwie strzałki: „tam” i „tam i z powrotem”."
+      },
+      {
+        "problem": "Pełna, akcentowana forma have w zdaniach twierdzących.",
+        "response": "Ćwicz słabą formę /həv/ i skrót I've na 2–3 zdaniach z dialogu, najpierw chóralnie."
+      }
+    ]
+  },
+  "newReviewItems": [
+    { "kind": "VOCAB", "text": "been / gone" },
+    { "kind": "VOCAB", "text": "flown" },
+    { "kind": "VOCAB", "text": "lost" },
+    { "kind": "VOCAB", "text": "eaten" },
+    { "kind": "STRUCTURE", "text": "Have you ever + past participle?" },
+    { "kind": "STRUCTURE", "text": "Present Perfect bez daty vs Past Simple z datą" },
+    { "kind": "STRUCTURE", "text": "never / twice + Present Perfect" }
+  ],
+  "warnings": []
+}

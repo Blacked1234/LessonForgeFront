@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Makieta 2: pulpit (B), wyszukiwarka, biblioteka</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="makiety.css">
+<style>
+  .szukaj { position: relative; width: 340px; }
+  .szukaj .pole { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--atrament); border-radius: 6px; padding: 7px 10px; background: var(--biel); font-size: 15px; }
+  .szukaj .pole .lupa { width: 14px; height: 14px; border: 2px solid var(--grafit-jasny); border-radius: 50%; position: relative; flex: none; }
+  .szukaj .pole .lupa::after { content: ""; position: absolute; width: 6px; height: 2px; background: var(--grafit-jasny); right: -6px; bottom: -3px; transform: rotate(45deg); }
+  .szukaj .pole kbd { margin-left: auto; font-family: var(--tekst); font-size: 12px; color: var(--grafit-jasny); border: 1px solid var(--kratka); border-radius: 4px; padding: 0 5px; }
+  .wyniki { position: absolute; top: calc(100% + 6px); left: 0; width: 460px; background: var(--biel); border: 1px solid #CBD3DF; border-radius: 8px; box-shadow: 0 8px 24px rgba(47,50,55,.12); padding: 8px 0; z-index: 2; }
+  .wyniki .grupa { font-size: 12px; color: var(--grafit-jasny); padding: 6px 14px 4px; font-weight: 700; }
+  .wyniki .w { padding: 8px 14px; display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; }
+  .wyniki .w.zaznaczony { background: var(--kratka-jasna); }
+  .wyniki .w .t { font-weight: 600; font-size: 15px; }
+  .wyniki .w .m { font-size: 12.5px; color: var(--grafit-jasny); grid-column: 1; }
+  .wyniki .w mark { background: var(--zakreslacz); color: var(--grafit); padding: 0 2px; }
+  .wyniki .wszystkie { border-top: 1px solid var(--kratka); margin-top: 6px; padding: 9px 14px 3px; font-size: 14px; color: var(--atrament); font-weight: 700; }
+  .b-pasek .prawo { gap: 22px; }
+  .b-pasek nav a small { font-size: 11px; }
+
+  /* Biblioteka: stan pusty */
+  .biblio { padding: 36px 40px 44px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
+  .biblio h2 { font-family: var(--naglowki); font-weight: 600; font-size: 30px; margin: 0 0 10px; }
+  .biblio p { max-width: 52ch; margin: 0 0 12px; }
+  .biblio ul { padding-left: 18px; margin: 0 0 18px; }
+  .biblio li { margin: 4px 0; }
+  .siatka { border-collapse: collapse; width: 100%; background: linear-gradient(var(--kratka-jasna) 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, var(--kratka-jasna) 1px, transparent 1px) 0 0 / 22px 100%, var(--biel); border: 1px solid var(--kratka); }
+  .siatka th, .siatka td { padding: 10px 8px; text-align: center; font-size: 14px; }
+  .siatka th { color: var(--grafit-jasny); font-weight: 600; }
+  .siatka th:first-child { text-align: left; color: var(--grafit); }
+  .siatka td span { display: inline-block; width: 34px; height: 22px; border-radius: 3px; background: var(--kratka); opacity: .55; }
+  .podpis { font-size: 13px; color: var(--grafit-jasny); margin-top: 8px; }
+
+  .uwagi { max-width: 1240px; margin: -18px auto 0; padding: 0 24px; font-size: 14px; color: var(--grafit-jasny); }
+  .uwagi b { color: var(--grafit); }
+</style>
+</head>
+<body>
+
+<div class="opis">
+  <h1>Pulpit w układzie B, wyszukiwarka i Biblioteka</h1>
+  <p>Menu u góry z czterema pozycjami. Wyszukiwarka lekcji jest zawsze w górnym pasku; poniżej widać ją otwartą po wpisaniu „present perfect”. Drugi ekran to Biblioteka, na razie bez treści.</p>
+</div>
+
+<!-- Pulpit z otwartą wyszukiwarką -->
+<section class="wariant">
+  <div class="wariant-naglowek"><h2>Pulpit z wyszukiwarką</h2><span>skrót: „/” albo Ctrl+K</span></div>
+  <div class="okno">
+    <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/pulpit</span></div>
+    <header class="b-pasek">
+      <div class="logo"><i></i>LessonForge</div>
+      <nav><a class="aktywny" href="#">Pulpit</a><a href="#">Lekcje</a><a href="#">Kursy</a><a href="#">Biblioteka <small>wkrótce</small></a></nav>
+      <div class="prawo">
+        <div class="szukaj">
+          <div class="pole"><span class="lupa"></span><span>present perfect</span><kbd>/</kbd></div>
+          <div class="wyniki">
+            <div class="grupa">Lekcje (3)</div>
+            <div class="w zaznaczony"><span class="t">Have you ever…? Podróże w <mark>Present Perfect</mark></span><span class="status gotowa">Gotowa</span><span class="m">EN B1 · B1 wtorki, lekcja 6 · wczoraj</span></div>
+            <div class="w"><span class="t">Already, yet, just: co już zrobiłeś?</span><span class="status gotowa">Gotowa</span><span class="m">EN B1 · gramatyka: <mark>present perfect</mark> · B1 wtorki, lekcja 8 · 2 tyg. temu</span></div>
+            <div class="w"><span class="t">Since i for: jak długo?</span><span class="status gotowa">Gotowa</span><span class="m">EN B2 · Marta 1:1, lekcja 9 · w listopadzie</span></div>
+            <div class="grupa">Kursy</div>
+            <div class="w"><span class="t">B1 wtorki, dorośli</span><span class="m">3 lekcje z tym tematem</span></div>
+            <div class="wszystkie">Pokaż wszystkie wyniki w Lekcjach</div>
+          </div>
+        </div>
+        <span class="limit"><b>3 z 8</b> lekcji w 7 dni</span><span class="limit">Ewa ▾</span>
+      </div>
+    </header>
+    <main class="b-tresc">
+      <div class="b-start">
+        <div><h2>Przygotuj lekcję</h2><p class="male">Wgraj kserówki albo zdjęcia, opisz zajęcia. Gotowy plan PPP po około minucie.</p></div>
+        <span class="przycisk">Zacznij</span>
+      </div>
+      <div class="dwie-kolumny">
+        <div>
+          <h3 class="sekcja">Twoje kursy</h3>
+          <div class="kurs"><div><div class="nazwa">B1 wtorki, dorośli</div><div class="nast">Następna: lekcja 7 · <mark>5 słów w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 7</span>
+            <div class="po-lekcji">Po lekcji 6: zaznacz, co sprawiało kłopot</div></div>
+          <div class="kurs"><div><div class="nazwa">A2 młodzież, czwartki</div><div class="nast">Następna: lekcja 3 · <mark>3 słowa w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 3</span></div>
+          <div class="kurs"><div><div class="nazwa">Marta, 1:1 online · B2 First</div><div class="nast">Następna: lekcja 12 · <mark>8 słów w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 12</span></div>
+        </div>
+        <div>
+          <h3 class="sekcja">Ostatnie lekcje</h3>
+          <div class="lekcja"><div><div class="tytul">Have you ever…? Podróże w Present Perfect</div><div class="meta">EN B1 · B1 wtorki, lekcja 6 · wczoraj</div></div><span class="status gotowa">Gotowa</span></div>
+          <div class="lekcja"><div><div class="tytul">Pretérito indefinido: ¿Qué hiciste ayer?</div><div class="meta">ES A2 · bez kursu · przed chwilą</div></div><span class="status trwa">Przygotowuje się…</span></div>
+          <div class="lekcja"><div><div class="tytul">Mein letztes Wochenende</div><div class="meta">DE A2 · A2 młodzież, lekcja 2 · 3 dni temu</div></div><span class="status gotowa">Gotowa</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+<p class="uwagi"><b>Czego szuka wyszukiwarka:</b> tytułu, tematu, gramatyki i słownictwa lekcji oraz nazw kursów. Pełna lista wyników z filtrami (język, poziom, kurs, status) jest na ekranie Lekcje.</p>
+
+<!-- Biblioteka: pusta -->
+<section class="wariant">
+  <div class="wariant-naglowek"><h2>Biblioteka, zanim ruszy</h2><span>zakładka jest od razu, treść dojdzie w kroku 8</span></div>
+  <div class="okno">
+    <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/biblioteka</span></div>
+    <header class="b-pasek">
+      <div class="logo"><i></i>LessonForge</div>
+      <nav><a href="#">Pulpit</a><a href="#">Lekcje</a><a href="#">Kursy</a><a class="aktywny" href="#">Biblioteka <small>wkrótce</small></a></nav>
+      <div class="prawo">
+        <div class="szukaj"><div class="pole"><span class="lupa"></span><span class="male">Szukaj lekcji…</span><kbd>/</kbd></div></div>
+        <span class="limit"><b>3 z 8</b> lekcji w 7 dni</span><span class="limit">Ewa ▾</span>
+      </div>
+    </header>
+    <div class="biblio">
+      <div>
+        <h2>Biblioteka lekcji</h2>
+        <p>Tu będą plany lekcji, które lektorzy opublikowali po swoich zajęciach. Wybierzesz lekcję, skopiujesz ją do siebie i dopasujesz do grupy. Użycie lekcji z biblioteki nie zużyje limitu.</p>
+        <ul>
+          <li>filtry: język, poziom, typ lekcji, temat i czas,</li>
+          <li>oceny lektorów i liczba użyć,</li>
+          <li>publikowanie własnych lekcji jednym przyciskiem.</li>
+        </ul>
+        <p class="male">Bibliotekę uruchomimy po testach pierwszej wersji. Twoje lekcje możesz już przygotowywać; opublikujesz je, gdy biblioteka ruszy.</p>
+      </div>
+      <div>
+        <table class="siatka">
+          <tr><th>Język</th><th>A1</th><th>A2</th><th>B1</th><th>B2</th><th>C1</th><th>C2</th></tr>
+          <tr><th>Angielski</th><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td></tr>
+          <tr><th>Niemiecki</th><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td></tr>
+          <tr><th>Francuski</th><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td></tr>
+          <tr><th>Hiszpański</th><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td></tr>
+        </table>
+        <p class="podpis">Ta siatka pokaże liczbę lekcji w każdym języku i na każdym poziomie, jak na stronie głównej.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

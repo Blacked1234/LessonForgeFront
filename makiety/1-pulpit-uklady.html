@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Makieta 1: układ pulpitu</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="makiety.css">
+</head>
+<body>
+
+<div class="opis">
+  <h1>Pulpit: trzy układy nawigacji</h1>
+  <p>Ta sama treść pulpitu (lektorka Ewa, plan Standard, trzy kursy) w trzech układach. Różni się tylko to, gdzie jest menu i jak wygląda. Ekran laptopa, praca wieczorem.</p>
+</div>
+
+<!-- ================= A ================= -->
+<section class="wariant">
+  <div class="wariant-naglowek"><span class="litera">A</span><h2>Menu z boku</h2><span>klasyczny układ aplikacji do pracy</span></div>
+  <div class="okno">
+    <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/pulpit</span></div>
+    <div class="a-uklad">
+      <nav class="a-menu">
+        <div class="logo"><i></i>LessonForge</div>
+        <a class="aktywny" href="#">Pulpit</a>
+        <a href="#">Lekcje</a>
+        <a href="#">Kursy</a>
+        <a href="#">Biblioteka <small>wkrótce</small></a>
+        <a href="#">Konto i plan</a>
+        <div class="dol">
+          <p class="limit">Plan <b>Standard</b></p>
+          <p class="limit"><b>3 z 8</b> lekcji w 7 dni <span class="pasek-limitu"><b></b></span></p>
+        </div>
+      </nav>
+      <main class="a-tresc">
+        <div class="a-gora">
+          <h2>Pulpit</h2>
+          <span class="przycisk">Przygotuj lekcję</span>
+        </div>
+        <div class="dwie-kolumny">
+          <div>
+            <h3 class="sekcja">Twoje kursy</h3>
+            <div class="kurs"><div><div class="nazwa">B1 wtorki, dorośli</div><div class="nast">Następna: lekcja 7 · <mark>5 słów w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 7</span>
+              <div class="po-lekcji">Po lekcji 6: zaznacz, co sprawiało kłopot</div></div>
+            <div class="kurs"><div><div class="nazwa">A2 młodzież, czwartki</div><div class="nast">Następna: lekcja 3 · <mark>3 słowa w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 3</span></div>
+            <div class="kurs"><div><div class="nazwa">Marta, 1:1 online · B2 First</div><div class="nast">Następna: lekcja 12 · <mark>8 słów w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 12</span></div>
+          </div>
+          <div>
+            <h3 class="sekcja">Ostatnie lekcje</h3>
+            <div class="lekcja"><div><div class="tytul">Have you ever…? Podróże w Present Perfect</div><div class="meta">EN B1 · B1 wtorki, lekcja 6 · wczoraj</div></div><span class="status gotowa">Gotowa</span></div>
+            <div class="lekcja"><div><div class="tytul">Pretérito indefinido: ¿Qué hiciste ayer?</div><div class="meta">ES A2 · bez kursu · przed chwilą</div></div><span class="status trwa">Przygotowuje się…</span></div>
+            <div class="lekcja"><div><div class="tytul">Mein letztes Wochenende</div><div class="meta">DE A2 · A2 młodzież, lekcja 2 · 3 dni temu</div></div><span class="status gotowa">Gotowa</span></div>
+            <p class="male" style="margin-top:10px">Wszystkie lekcje (14)</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="plusy"><span><b>Plus:</b> znany układ, miejsce na więcej pozycji menu później.</span><span><b>Minus:</b> zabiera ok. 220 px szerokości także w edytorze lekcji.</span></div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="wariant">
+  <div class="wariant-naglowek"><span class="litera">B</span><h2>Menu u góry</h2><span>cała szerokość dla treści</span></div>
+  <div class="okno">
+    <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/pulpit</span></div>
+    <header class="b-pasek">
+      <div class="logo"><i></i>LessonForge</div>
+      <nav><a class="aktywny" href="#">Pulpit</a><a href="#">Lekcje</a><a href="#">Kursy</a><a href="#">Biblioteka <small>wkrótce</small></a></nav>
+      <div class="prawo"><span class="limit"><b>3 z 8</b> lekcji w 7 dni</span><span class="limit">Ewa ▾</span></div>
+    </header>
+    <main class="b-tresc">
+      <div class="b-start">
+        <div><h2>Przygotuj lekcję</h2><p class="male">Wgraj kserówki albo zdjęcia, opisz zajęcia. Gotowy plan PPP po około minucie.</p></div>
+        <span class="przycisk">Zacznij</span>
+      </div>
+      <div class="dwie-kolumny">
+        <div>
+          <h3 class="sekcja">Twoje kursy</h3>
+          <div class="kurs"><div><div class="nazwa">B1 wtorki, dorośli</div><div class="nast">Następna: lekcja 7 · <mark>5 słów w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 7</span>
+            <div class="po-lekcji">Po lekcji 6: zaznacz, co sprawiało kłopot</div></div>
+          <div class="kurs"><div><div class="nazwa">A2 młodzież, czwartki</div><div class="nast">Następna: lekcja 3 · <mark>3 słowa w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 3</span></div>
+          <div class="kurs"><div><div class="nazwa">Marta, 1:1 online · B2 First</div><div class="nast">Następna: lekcja 12 · <mark>8 słów w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 12</span></div>
+        </div>
+        <div>
+          <h3 class="sekcja">Ostatnie lekcje</h3>
+          <div class="lekcja"><div><div class="tytul">Have you ever…? Podróże w Present Perfect</div><div class="meta">EN B1 · B1 wtorki, lekcja 6 · wczoraj</div></div><span class="status gotowa">Gotowa</span></div>
+          <div class="lekcja"><div><div class="tytul">Pretérito indefinido: ¿Qué hiciste ayer?</div><div class="meta">ES A2 · bez kursu · przed chwilą</div></div><span class="status trwa">Przygotowuje się…</span></div>
+          <div class="lekcja"><div><div class="tytul">Mein letztes Wochenende</div><div class="meta">DE A2 · A2 młodzież, lekcja 2 · 3 dni temu</div></div><span class="status gotowa">Gotowa</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="plusy"><span><b>Plus:</b> cała szerokość dla skryptu lekcji, spokojny wygląd.</span><span><b>Minus:</b> mniej miejsca na kolejne pozycje menu.</span></div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="wariant">
+  <div class="wariant-naglowek"><span class="litera">C</span><h2>Segregator z zakładkami</h2><span>menu to zakładki na krawędzi kartki, jak w PDF-ie dla lektorów</span></div>
+  <div class="okno">
+    <div class="okno-pasek"><i></i><i></i><i></i><span>app.lessonforge.pl/pulpit</span></div>
+    <div class="c-tlo">
+      <div class="c-gora"><div class="logo"><i></i>LessonForge</div><span class="limit">Ewa · Standard · <b>3 z 8</b> lekcji w 7 dni</span></div>
+      <div class="c-kartka">
+        <nav class="c-zakladki">
+          <a class="aktywny" href="#">Pulpit</a>
+          <a href="#">Lekcje</a>
+          <a href="#">Kursy</a>
+          <a href="#">Biblioteka<small>wkrótce</small></a>
+          <a href="#">Konto</a>
+        </nav>
+        <div class="a-gora" style="margin-bottom:22px"><div><h2>Pulpit</h2><p class="male">Wtorek, 9 grudnia</p></div><span class="przycisk">Przygotuj lekcję</span></div>
+        <div class="dwie-kolumny">
+          <div>
+            <h3 class="sekcja">Twoje kursy</h3>
+            <div class="kurs"><div><div class="nazwa">B1 wtorki, dorośli</div><div class="nast">Następna: lekcja 7 · <mark>5 słów w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 7</span>
+              <div class="po-lekcji">Po lekcji 6: zaznacz, co sprawiało kłopot</div></div>
+            <div class="kurs"><div><div class="nazwa">A2 młodzież, czwartki</div><div class="nast">Następna: lekcja 3 · <mark>3 słowa w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 3</span></div>
+            <div class="kurs"><div><div class="nazwa">Marta, 1:1 online · B2 First</div><div class="nast">Następna: lekcja 12 · <mark>8 słów w powtórce</mark></div></div><span class="przycisk-cichy">Lekcja 12</span></div>
+          </div>
+          <div>
+            <h3 class="sekcja">Ostatnie lekcje</h3>
+            <div class="lekcja"><div><div class="tytul">Have you ever…? Podróże w Present Perfect</div><div class="meta">EN B1 · B1 wtorki, lekcja 6 · wczoraj</div></div><span class="status gotowa">Gotowa</span></div>
+            <div class="lekcja"><div><div class="tytul">Pretérito indefinido: ¿Qué hiciste ayer?</div><div class="meta">ES A2 · bez kursu · przed chwilą</div></div><span class="status trwa">Przygotowuje się…</span></div>
+            <div class="lekcja"><div><div class="tytul">Mein letztes Wochenende</div><div class="meta">DE A2 · A2 młodzież, lekcja 2 · 3 dni temu</div></div><span class="status gotowa">Gotowa</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="plusy"><span><b>Plus:</b> rozpoznawalne, spójne ze stroną główną i PDF-ami; kartka jak w zeszycie.</span><span><b>Minus:</b> zakładki zajmują pas po prawej; na wąskim ekranie trzeba je zamienić na zwykłe menu.</span></div>
+</section>
+
+</body>
+</html>
