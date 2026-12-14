@@ -123,6 +123,28 @@ describe('kreator nowej lekcji', () => {
     expect(screen.getByRole('button', { name: 'Dalej: materiały' })).toBeEnabled()
   })
 
+  it('grammar suggestions with commas inside stay whole when the lesson is sent', async () => {
+    const grammar = ['Present Perfect: have/has + past participle, doświadczenia', 'Past Simple z datą, np. in 2019']
+    const calls = api({ 'POST /api/materials/analyze': json(200, { topic: 'Podróże', grammar, vocabulary: ['been', 'gone'] }) })
+    const { user } = await toMaterials()
+    await user.click(await screen.findByRole('button', { name: 'Dodaj English File B1.pdf' }))
+    await user.click(screen.getByRole('button', { name: 'Strona 3' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Dalej: zajęcia' })).toBeEnabled())
+    await user.click(screen.getByRole('button', { name: 'Dalej: zajęcia' }))
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Gramatyka' })).toHaveValue(grammar.join('; ')))
+    await user.click(screen.getByRole('button', { name: 'Przygotuj lekcję' }))
+    await waitFor(() => expect(calls.find((c) => c.method === 'POST' && c.path === '/api/lessons')?.body).toMatchObject({ grammarFocus: grammar, vocabFocus: ['been', 'gone'] }))
+  })
+
+  it('a rejected field is shown next to that field', async () => {
+    api({ 'POST /api/lessons': problem(400, 'VALIDATION_FAILED', 'Popraw zaznaczone pola.', { errors: { grammarFocus: 'size must be between 0 and 10' } }) })
+    const { user } = await toMaterials()
+    await user.click(screen.getByRole('button', { name: 'Pomiń: bez materiałów' }))
+    await user.click(await screen.findByRole('button', { name: 'Przygotuj lekcję' }))
+    expect(await screen.findByText('Najwyżej 10 struktur gramatycznych.')).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Gramatyka' })).toHaveAttribute('aria-invalid', 'true')
+  })
+
   it('fills topic, grammar and vocabulary from the materials and does not block when that fails', async () => {
     api()
     const { user } = await toMaterials()

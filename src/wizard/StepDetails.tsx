@@ -13,16 +13,27 @@ const types: Array<[CreateLessonRequest['lessonType'], string]> = [
   ['LISTENING', 'Słuchanie'], ['WRITING', 'Pisanie'], ['EXAM_PREP', 'Egzamin'], ['MIXED', 'Mieszana'],
 ]
 const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const
-const list = (text: string) => text.split(',').map((s) => s.trim()).filter(Boolean)
+// Gramatyka: opisy struktur same zawierają przecinki („have/has + past participle, pytania…”), więc średnik.
+// Słownictwo: pojedyncze słowa, więc wystarczy przecinek albo średnik.
+const list = (text: string, separator: RegExp) => text.split(separator).map((s) => s.trim()).filter(Boolean)
+const GRAMMAR = /;/
+const VOCABULARY = /[;,]/
+
+/** Komunikaty dla pól odrzuconych przez serwer (limity jak w CreateLessonRequest). */
+const fieldMessages: Record<string, string> = {
+  grammarFocus: 'Najwyżej 10 struktur gramatycznych.',
+  vocabFocus: 'Najwyżej 30 słów.',
+  topic: 'Temat może mieć najwyżej 200 znaków.',
+}
 
 /** Krok 3: szczegóły zajęć z podpowiedziami z materiałów; przycisk pokazuje zużycie limitu. */
-export function StepDetails({ course, single, picks, details, usage, onChange, onBack, onSubmit, submitting, submitError }: {
+export function StepDetails({ course, single, picks, details, usage, onChange, onBack, onSubmit, submitting, submitError, fieldErrors = {} }: {
   course?: CourseSummary; single: boolean; picks: MaterialPick[]; details: WizardDetails; usage?: UsageResponse
-  onChange: (d: Partial<WizardDetails>) => void; onBack: () => void; onSubmit: () => void; submitting: boolean; submitError?: string
+  onChange: (d: Partial<WizardDetails>) => void; onBack: () => void; onSubmit: () => void; submitting: boolean; submitError?: string; fieldErrors?: Record<string, string>
 }) {
   const [suggesting, setSuggesting] = useState(false)
   const [suggestError, setSuggestError] = useState<string>()
-  const [grammarText, setGrammarText] = useState(details.grammarFocus.join(', '))
+  const [grammarText, setGrammarText] = useState(details.grammarFocus.join('; '))
   const [vocabText, setVocabText] = useState(details.vocabFocus.join(', '))
   const requested = useRef<string>(undefined)
   const typed = useRef({ topic: '', grammar: '', vocab: '' })
@@ -40,7 +51,7 @@ export function StepDetails({ course, single, picks, details, usage, onChange, o
         const now = typed.current
         const grammar = now.grammar === before.grammar
         const vocab = now.vocab === before.vocab
-        if (grammar) setGrammarText(s.grammar.join(', '))
+        if (grammar) setGrammarText(s.grammar.join('; '))
         if (vocab) setVocabText(s.vocabulary.join(', '))
         onChange({
           analyzedFor: key,
@@ -99,11 +110,16 @@ export function StepDetails({ course, single, picks, details, usage, onChange, o
           </>
         )}
         <div className={`${ui.pole} ${styles.szer}`}><label htmlFor="l-temat">Temat</label>
-          <input id="l-temat" value={details.topic} onChange={(e) => onChange({ topic: e.target.value })} placeholder="np. Have you ever…? Podróże" /></div>
+          <input id="l-temat" aria-invalid={fieldErrors.topic ? 'true' : undefined} value={details.topic} onChange={(e) => onChange({ topic: e.target.value })} placeholder="np. Have you ever…? Podróże" />
+          {fieldErrors.topic && <span className={ui.bladPola}>{fieldMessages.topic}</span>}</div>
         <div className={ui.pole}><label htmlFor="l-gram">Gramatyka</label>
-          <input id="l-gram" value={grammarText} onChange={(e) => { setGrammarText(e.target.value); onChange({ grammarFocus: list(e.target.value) }) }} placeholder="oddziel przecinkami" /></div>
+          <input id="l-gram" value={grammarText} aria-invalid={fieldErrors.grammarFocus ? 'true' : undefined} aria-describedby={fieldErrors.grammarFocus ? 'l-gram-blad' : undefined}
+            onChange={(e) => { setGrammarText(e.target.value); onChange({ grammarFocus: list(e.target.value, GRAMMAR) }) }} placeholder="oddziel średnikami" />
+          {fieldErrors.grammarFocus && <span id="l-gram-blad" className={ui.bladPola}>{fieldMessages.grammarFocus}</span>}</div>
         <div className={ui.pole}><label htmlFor="l-slow">Słownictwo</label>
-          <input id="l-slow" value={vocabText} onChange={(e) => { setVocabText(e.target.value); onChange({ vocabFocus: list(e.target.value) }) }} placeholder="oddziel przecinkami" /></div>
+          <input id="l-slow" value={vocabText} aria-invalid={fieldErrors.vocabFocus ? 'true' : undefined} aria-describedby={fieldErrors.vocabFocus ? 'l-slow-blad' : undefined}
+            onChange={(e) => { setVocabText(e.target.value); onChange({ vocabFocus: list(e.target.value, VOCABULARY) }) }} placeholder="oddziel przecinkami" />
+          {fieldErrors.vocabFocus && <span id="l-slow-blad" className={ui.bladPola}>{fieldMessages.vocabFocus}</span>}</div>
         <fieldset className={`${styles.chips} ${styles.szer}`}><legend>Typ lekcji</legend>
           {types.map(([value, label]) => (
             <label key={value}><input type="radio" name="typ" checked={details.lessonType === value} onChange={() => onChange({ lessonType: value })} />{label}</label>

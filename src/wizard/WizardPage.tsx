@@ -96,7 +96,8 @@ export function WizardPage() {
         {state.step === 3 && (
           <StepDetails course={course} single={state.mode === 'single'} picks={state.materials} details={state.details} usage={usage}
             onChange={patchDetails} onBack={() => patch({ step: 2 })} onSubmit={submit} submitting={create.isPending}
-            submitError={create.error instanceof ApiError ? create.error.detail : undefined} />
+            submitError={create.error instanceof ApiError ? create.error.detail : undefined}
+            fieldErrors={create.error instanceof ApiError ? (create.error.errors as Record<string, string>) : undefined} />
         )}
       </div>
       <PlanSheet state={state} course={course} courseDetail={courseDetail} files={files.data ?? []} />
