@@ -1,5 +1,6 @@
 import type { LessonContent } from '../../api/types'
 import ui from '../../ui/ui.module.css'
+import { BlockEditor } from './BlockEditor'
 import styles from './Edit.module.css'
 import type { HandoutDraft } from './useLessonDraft'
 
@@ -30,12 +31,25 @@ export function HandoutEditor({ value, onChange, ...actions }: {
       <p className={ui.male}>Zadania i odpowiedzi: po jednym w wierszu. Odpowiedzi trafiają tylko do klucza.</p>
       <label>Tytuł karty<input value={h.title} onChange={(e) => onChange({ ...value, studentHandout: { ...h, title: e.target.value } })} /></label>
       {h.exercises.map((ex, i) => (
-        <div key={i}>
+        <div key={i} className={styles.zadanieEdycja}>
+          {ex.title != null && <label>{`Tytuł ćwiczenia ${i + 1}`}<input value={ex.title} onChange={(e) => setExercise(i, { title: e.target.value })} /></label>}
           <label>{`Polecenie ćwiczenia ${i + 1}`}<input value={ex.instruction} onChange={(e) => setExercise(i, { instruction: e.target.value })} /></label>
-          <label>{`Zadania ćwiczenia ${i + 1}`}<textarea rows={4} defaultValue={ex.items.join('\n')} onChange={(e) => setExercise(i, { items: lines(e.target.value) })} /></label>
+          {ex.blocks.map((b, j) => (
+            <BlockEditor key={j} name={`ćwiczenie ${i + 1}`} value={b} onChange={(nb) => setExercise(i, { blocks: ex.blocks.map((x, k) => (k === j ? nb : x)) })} />
+          ))}
+          {(ex.items.length > 0 || ex.blocks.length === 0) && <label>{`Zadania ćwiczenia ${i + 1}`}<textarea rows={4} defaultValue={ex.items.join('\n')} onChange={(e) => setExercise(i, { items: lines(e.target.value) })} /></label>}
           <label>{`Odpowiedzi ćwiczenia ${i + 1}`}<textarea rows={3} defaultValue={ex.answerKey.join('\n')} onChange={(e) => setExercise(i, { answerKey: lines(e.target.value) })} /></label>
         </div>
       ))}
+      {value.cards.length > 0 && (
+        <div className={styles.zadanieEdycja}>
+          <p className={ui.male}>Karty do wycięcia (dla Ciebie, na końcu planu). Pierwszy wiersz to nagłówek karty.</p>
+          {value.cards.map((c, i) => (
+            <label key={i}>{`Karta ${i + 1}`}<textarea rows={3} defaultValue={[c.title, ...c.lines].join('\n')}
+              onChange={(e) => { const [title = '', ...rest] = lines(e.target.value); onChange({ ...value, cards: value.cards.map((x, j) => (j === i ? { ...x, title, lines: rest } : x)) }) }} /></label>
+          ))}
+        </div>
+      )}
       <label>Praca domowa<textarea rows={3} value={value.homework.task} onChange={(e) => onChange({ ...value, homework: { ...value.homework, task: e.target.value } })} /></label>
       <PanelActions label="Zapisz kartę" {...actions} />
     </div>

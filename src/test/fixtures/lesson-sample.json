@@ -24,14 +24,26 @@
       "Past Simple z określeniem czasu (in 2019, last summer, two years ago)",
       "been vs gone"
     ],
-    "vocabulary": ["been", "gone", "eaten", "seen", "flown", "lost", "never", "ever", "twice"],
+    "vocabulary": [
+      "been",
+      "gone",
+      "eaten",
+      "seen",
+      "flown",
+      "lost",
+      "never",
+      "ever",
+      "twice"
+    ],
     "materialsNeeded": [
       "karta ucznia (1 egzemplarz na osobę)",
       "tablica i 2 kolory pisaków do osi czasu",
       "karteczki na zdania na wyjście",
       "nagranie dialogu z podręcznika (opcjonalnie)"
     ],
-    "sourceRefs": ["Plik 1: unit5.pdf, Unit 5 „Travel stories”, ćwiczenia 1–2"]
+    "sourceRefs": [
+      "Plik 1: unit5.pdf, Unit 5 „Travel stories”, ćwiczenia 1–2"
+    ]
   },
   "stages": [
     {
@@ -134,8 +146,14 @@
     ]
   },
   "timeSavers": [
-    { "stageKey": "RECALL", "tip": "Sprawdź tylko 3 zdania z pracy domowej, a resztę zbierz do poprawy na piśmie." },
-    { "stageKey": "PRODUCTION", "tip": "Skróć ankietę do 4 pytań i pomiń opowiadanie dla całej grupy. Wspólną poprawę błędów przenieś na początek lekcji 7." }
+    {
+      "stageKey": "RECALL",
+      "tip": "Sprawdź tylko 3 zdania z pracy domowej, a resztę zbierz do poprawy na piśmie."
+    },
+    {
+      "stageKey": "PRODUCTION",
+      "tip": "Skróć ankietę do 4 pytań i pomiń opowiadanie dla całej grupy. Wspólną poprawę błędów przenieś na początek lekcji 7."
+    }
   ],
   "homework": {
     "task": "Write 80–100 words about a trip you will never forget. Use at least 3 sentences in the Present Perfect and 3 in the Past Simple, and at least 2 of these words: luggage, delay, check in, platform, hostel."
@@ -153,7 +171,15 @@
           "lose – lost – __________",
           "be – was / were – __________"
         ],
-        "answerKey": ["been / gone", "eaten", "seen", "flown", "lost", "been"]
+        "answerKey": [
+          "been / gone",
+          "eaten",
+          "seen",
+          "flown",
+          "lost",
+          "been"
+        ],
+        "blocks": []
       },
       {
         "instruction": "Present Perfect or Past Simple? Choose the correct form.",
@@ -176,7 +202,8 @@
           "has been",
           "stayed",
           "have never missed"
-        ]
+        ],
+        "blocks": []
       },
       {
         "instruction": "Find someone who has… Ask: Have you ever…? If the answer is Yes, ask two more questions (When? Where? What happened?).",
@@ -188,7 +215,8 @@
           "travelled alone",
           "slept in a hostel"
         ],
-        "answerKey": []
+        "answerKey": [],
+        "blocks": []
       }
     ]
   },
@@ -213,13 +241,36 @@
     ]
   },
   "newReviewItems": [
-    { "kind": "VOCAB", "text": "been / gone" },
-    { "kind": "VOCAB", "text": "flown" },
-    { "kind": "VOCAB", "text": "lost" },
-    { "kind": "VOCAB", "text": "eaten" },
-    { "kind": "STRUCTURE", "text": "Have you ever + past participle?" },
-    { "kind": "STRUCTURE", "text": "Present Perfect bez daty vs Past Simple z datą" },
-    { "kind": "STRUCTURE", "text": "never / twice + Present Perfect" }
+    {
+      "kind": "VOCAB",
+      "text": "been / gone"
+    },
+    {
+      "kind": "VOCAB",
+      "text": "flown"
+    },
+    {
+      "kind": "VOCAB",
+      "text": "lost"
+    },
+    {
+      "kind": "VOCAB",
+      "text": "eaten"
+    },
+    {
+      "kind": "STRUCTURE",
+      "text": "Have you ever + past participle?"
+    },
+    {
+      "kind": "STRUCTURE",
+      "text": "Present Perfect bez daty vs Past Simple z datą"
+    },
+    {
+      "kind": "STRUCTURE",
+      "text": "never / twice + Present Perfect"
+    }
   ],
-  "warnings": []
+  "warnings": [],
+  "cards": [],
+  "format": 1
 }

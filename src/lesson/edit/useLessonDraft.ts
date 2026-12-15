@@ -4,7 +4,7 @@ import { apiFetch } from '../../api/client'
 import type { LessonContent, LessonResponse, ReserveTask, Stage, StageKey } from '../../api/types'
 import { lessonKey } from '../useLessonPolling'
 
-export type HandoutDraft = Pick<LessonContent, 'studentHandout' | 'homework'>
+export type HandoutDraft = Pick<LessonContent, 'studentHandout' | 'homework' | 'cards'>
 export type SectionKey = StageKey | 'RESERVE_TASK' | 'HANDOUT' | 'NOTES'
 export type SectionValues = { [K in StageKey]: Stage } & {
   RESERVE_TASK: ReserveTask
@@ -25,7 +25,7 @@ export function mergeSection<K extends SectionKey>(content: LessonContent, key: 
 
 export function sectionOf<K extends SectionKey>(content: LessonContent, key: K): SectionValues[K] {
   const value = key === 'RESERVE_TASK' ? content.reserveTask
-    : key === 'HANDOUT' ? { studentHandout: content.studentHandout, homework: content.homework }
+    : key === 'HANDOUT' ? { studentHandout: content.studentHandout, homework: content.homework, cards: content.cards }
     : key === 'NOTES' ? content.teacherNotes
     : content.stages.find((s) => s.key === key)
   return structuredClone(value) as SectionValues[K]

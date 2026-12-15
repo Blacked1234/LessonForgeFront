@@ -108,7 +108,7 @@ describe('ekran lekcji', () => {
     const { user } = renderRoute('/lekcje/l7')
     await user.click(await screen.findByRole('radio', { name: 'Karta ucznia' }))
     expect(screen.getByRole('heading', { name: sampleContent.studentHandout.title })).toBeInTheDocument()
-    expect(screen.getByText('fly – flew – __________')).toBeInTheDocument()
+    expect(screen.getByText(/fly – flew –/)).toBeInTheDocument()
     await user.click(screen.getByRole('radio', { name: 'Klucz' }))
     expect(screen.getByText('have never missed')).toBeInTheDocument()
     await user.click(screen.getByRole('radio', { name: 'Notatki' }))

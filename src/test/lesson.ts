@@ -1,8 +1,12 @@
 import type { LessonContent, LessonResponse } from '../api/types'
+import example from './fixtures/lesson-example.json'
 import sample from './fixtures/lesson-sample.json'
 
 /** Prawdziwy przykład treści lekcji: kopia pliku, który backend sprawdza w SampleLessonsTest (fixtures/samples). */
 export const sampleContent = sample as unknown as LessonContent
+
+/** Lekcja w nowym formacie (krótki plan, karta z klocków): kopia prompts/lesson-example.json z backendu. */
+export const exampleContent = example as unknown as LessonContent
 
 export function lessonResponse(over: Partial<LessonResponse> = {}): LessonResponse {
   return {

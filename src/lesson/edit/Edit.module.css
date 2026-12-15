@@ -31,3 +31,11 @@
 .pola { padding: 22px 28px; }
 .pola h2 { font-size: 1.375rem; margin-bottom: 8px; }
 .gora { display: flex; justify-content: flex-end; padding: 14px 22px 0; }
+
+.podpowiedz { color: var(--grafit-jasny); font-size: 0.8125rem; margin-left: 12px; }
+.klocek { border: 1px solid var(--kratka); border-radius: 6px; padding: 8px 12px 12px; margin-top: 10px; }
+.klocek > p { margin: 0 0 6px; font-size: 0.8125rem; font-weight: 700; color: var(--atrament); }
+.siatka { display: grid; gap: 6px; align-items: center; margin-bottom: 6px; }
+.siatka input, .siatka select { min-width: 0; }
+.zadanieEdycja { border-top: 1.5px solid var(--kratka); margin-top: 18px; padding-top: 4px; }
+.siatka select { border: 1px solid var(--obramowanie); border-radius: 5px; padding: 6px 8px; background: var(--biel); font-size: 0.9375rem; }

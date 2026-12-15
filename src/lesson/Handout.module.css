@@ -1,0 +1,46 @@
+/* Karta ucznia z klocków; ten sam układ co na wydruku PDF. */
+.luka { display: inline-block; border-bottom: 1.5px solid var(--grafit); height: 1em; vertical-align: baseline; }
+.zadanie { margin-top: 26px; }
+.zadanie > h3 { font-size: 1.25rem; color: var(--atrament); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.zadanie > p { margin: 3px 0 0; }
+.zadanie > ol { margin: 10px 0 0; padding-left: 22px; }
+.zadanie > ol li { margin: 6px 0; }
+.zakladka { font-family: var(--tekst); font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 0 4px 4px 0; }
+.a { background: var(--atrament); color: var(--biel); } .z { background: var(--zakreslacz); color: var(--grafit); }
+.r { background: var(--karteczka); color: var(--grafit); } .g { background: var(--kratka); color: var(--grafit); }
+.dialog { margin-top: 12px; max-width: 640px; }
+.dialog p { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.kto { font-size: 0.8125rem; font-weight: 700; color: var(--grafit-jasny); min-width: 18px; }
+.dymek { border-radius: 14px; padding: 8px 15px; }
+.lewy .dymek { background: var(--kratka-jasna); }
+.prawy { padding-left: 22%; }
+.prawy .dymek { border: 1.5px solid var(--atrament); }
+.dialog mark { background: var(--zakreslacz); color: inherit; padding: 0 4px; }
+.przewijana { overflow-x: auto; margin-top: 12px; }
+.tabela, .ramka { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+.tabela { border: 1.5px solid var(--grafit); border-radius: 6px; }
+.tabela th { font-size: 0.8125rem; color: var(--grafit-jasny); padding: 6px 12px; border-bottom: 1.5px solid var(--grafit); }
+.tabela td { padding: 8px 12px; border-bottom: 1px solid var(--obramowanie); border-left: 1px solid var(--obramowanie); }
+.tabela td:first-child { border-left: 0; font-weight: 700; } .tabela tr:last-child td { border-bottom: 0; }
+.ramka { border: 2px solid var(--atrament); border-radius: 10px; }
+.ramka th { font-family: var(--naglowki); font-size: 1.1875rem; color: var(--atrament); padding: 8px 14px 0; }
+.ramka td { padding: 6px 14px; }
+.ramka td + td, .ramka th + th { border-left: 1px solid var(--obramowanie); }
+.ramka td[colspan] { border-top: 1px solid var(--obramowanie); }
+.slowa { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 12px 0 0; padding: 10px 16px; background: var(--kratka-jasna); border-radius: 10px; font-weight: 600; }
+.pary { margin-top: 12px; max-width: 620px; }
+.pary p { display: grid; grid-template-columns: 1fr 16px 60px 1fr; align-items: center; margin: 7px 0; }
+.pary i { font-style: normal; color: var(--atrament); } .pary i + i { text-align: right; padding-right: 10px; }
+.plansza { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.plansza > div { min-height: 92px; border: 1.5px solid var(--atrament); border-radius: 10px; padding: 8px 10px; font-size: 0.875rem; line-height: 1.3; }
+.plansza > div > b:first-child { display: block; font-family: var(--naglowki); font-size: 1.0625rem; color: var(--atrament); }
+.plansza .a > b:first-child { color: var(--biel); } .plansza .z { border-color: var(--zakreslacz); } .plansza .r { border-color: var(--karteczka); }
+.profile { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 12px; }
+.profile > div { border: 1.5px solid var(--grafit); border-radius: 6px; padding: 10px 12px 14px; }
+.profile p { margin: 10px 0 0; border-bottom: 1px solid var(--grafit-jasny); min-height: 1.6em; } .profile p span:first-child { font-size: 0.8125rem; color: var(--grafit-jasny); }
+.foto { height: 84px; border: 1px solid var(--obramowanie); background: linear-gradient(var(--kratka) 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(90deg, var(--kratka) 1px, transparent 1px) 0 0 / 14px 14px; }
+.dom { margin-top: 26px; background: var(--zakreslacz-tlo); border-left: 5px solid var(--zakreslacz); padding: 10px 16px; }
+.karty { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0; margin-top: 10px; }
+.karty > div { border: 1.5px dashed var(--grafit-jasny); margin: 0 -1.5px -1.5px 0; padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; font-size: 0.9375rem; }
+.karty b { font-family: var(--naglowki); font-size: 1.125rem; }
+@media (max-width: 640px) { .plansza { grid-template-columns: repeat(2, 1fr); } .prawy { padding-left: 8%; } }

@@ -26,6 +26,7 @@ function Steps({ steps, onChange }: { steps: string[]; onChange: (s: string[]) =
         </div>
       ))}
       <button type="button" className={ui.link} onClick={() => onChange([...steps, ''])}>+ dodaj krok</button>
+      <span className={styles.podpowiedz}>**słowo** w gwiazdkach będzie pogrubione</span>
     </div>
   )
 }
@@ -68,12 +69,12 @@ export function StageEditor({ value, onChange, ...actions }: Common & { value: S
   return (
     <Frame anchor={stageAnchor(value.key)} minutes={value.durationMin} onMinutes={(n) => set('durationMin', n)} caption={stageName[value.key]}>
       <label>Tytuł etapu<input value={value.title} onChange={(e) => set('title', e.target.value)} /></label>
-      <label>Cel<input value={value.aim} onChange={(e) => set('aim', e.target.value)} /></label>
+      {value.aim && <label>Cel<input value={value.aim} onChange={(e) => set('aim', e.target.value)} /></label>}
       <label>Forma pracy<input value={value.interaction} onChange={(e) => set('interaction', e.target.value)} /></label>
       <Steps steps={value.teacherSteps} onChange={(s) => set('teacherSteps', s)} />
       {text('teacherScript', 'Powiedz')}
       {text('studentTask', 'Karta ucznia')}
-      {text('answerKey', 'Klucz')}
+      {value.answerKey && text('answerKey', 'Klucz')}
       {text('differentiation', 'Różnicowanie')}
       <Actions {...actions} label="Zapisz etap" />
     </Frame>
@@ -86,7 +87,7 @@ export function ReserveEditor({ value, onChange, ...actions }: Common & { value:
   return (
     <Frame anchor={stageAnchor('RESERVE')} minutes={value.durationMin} onMinutes={(n) => set('durationMin', n)} caption="Rezerwa" reserve>
       <label>Tytuł zadania<input value={value.title} onChange={(e) => set('title', e.target.value)} /></label>
-      <label>Cel<input value={value.aim} onChange={(e) => set('aim', e.target.value)} /></label>
+      {value.aim && <label>Cel<input value={value.aim} onChange={(e) => set('aim', e.target.value)} /></label>}
       <Steps steps={value.teacherSteps} onChange={(s) => set('teacherSteps', s)} />
       <Actions {...actions} label="Zapisz zadanie" />
     </Frame>

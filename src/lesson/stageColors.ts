@@ -2,7 +2,7 @@ import type { StageKey } from '../api/types'
 
 export const stageName: Record<StageKey, string> = {
   WARM_UP: 'Rozgrzewka', RECALL: 'Powtórka', PRESENTATION: 'Prezentacja', CONTROLLED_PRACTICE: 'Praktyka',
-  FREER_PRACTICE: 'Praktyka swobodniejsza', PRODUCTION: 'Produkcja', WRAP_UP: 'Podsumowanie',
+  FREER_PRACTICE: 'Praktyka 2', PRODUCTION: 'Produkcja', WRAP_UP: 'Podsumowanie',
 }
 
 /** Kolory PPP: Prezentacja = Atrament, Praktyka = Zakreślacz, Produkcja = Karteczka; reszta neutralna. */

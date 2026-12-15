@@ -1,0 +1,506 @@
+{
+ "meta": {
+  "title": "Ludzie i zawody",
+  "objectives": [
+   {
+    "canDo": "pozna nazwy zawodów i nauczy się używać a / an",
+    "criterion": "mówi a / an przed nazwą zawodu",
+    "checkedInStage": "CONTROLLED_PRACTICE"
+   },
+   {
+    "canDo": "będzie ćwiczył pytania i krótkie odpowiedzi z is / isn't",
+    "criterion": "pyta z dobrym szykiem: Is she…?",
+    "checkedInStage": "CONTROLLED_PRACTICE"
+   },
+   {
+    "canDo": "opowie o trzech bliskich osobach",
+    "criterion": "poprawia Cię pełnym zdaniem: No, he isn't. He's…",
+    "checkedInStage": "PRODUCTION"
+   }
+  ],
+  "grammar": [
+   "verb to be: he / she / it",
+   "a / an + zawód"
+  ],
+  "vocabulary": [
+   "nurse",
+   "taxi driver",
+   "school teacher",
+   "pilot",
+   "farmer",
+   "office worker"
+  ],
+  "materialsNeeded": [
+   "moneta",
+   "telefon ucznia ze zdjęciami",
+   "karty do wycięcia"
+  ],
+  "sourceRefs": [
+   "podręcznik, Unit 1B"
+  ]
+ },
+ "stages": [
+  {
+   "key": "WARM_UP",
+   "title": "Zgadnij zawód",
+   "durationMin": 5,
+   "interaction": "na głos",
+   "teacherSteps": [
+    "**Pokaż gestem** 4 zawody: pilot, farmer, taxi driver, nurse. Uczeń zgaduje.",
+    "**Zamiana:** uczeń pokazuje, Ty zgadujesz, także źle.",
+    "Zerknijcie na **mapę w podręczniku** (Unit 1B): „Where's Josh from?”"
+   ],
+   "aim": ""
+  },
+  {
+   "key": "RECALL",
+   "title": "Ping-pong: am, is, are",
+   "durationMin": 6,
+   "interaction": "na głos, szybko",
+   "teacherSteps": [
+    "Mówisz **„I”**, uczeń odbija **„I'm”**. Potem: he, they, we, your family.",
+    "To samo w **pytaniu**: „you” – „Are you…?”",
+    "Przyspieszaj. Pomyłka? **Podajesz jeszcze raz**, bez tłumaczenia."
+   ],
+   "aim": ""
+  },
+  {
+   "key": "PRESENTATION",
+   "title": "Who's this?",
+   "durationMin": 10,
+   "interaction": "razem, z podziałem na role",
+   "teacherSteps": [
+    "**Wzór:** odegraj cały dialog, obie role, z kartą Marty.",
+    "**Razem:** mówicie go równo. Potem role i zamiana ról.",
+    "**Sam:** uczeń podmienia żółte słowa (Daniel, Sofia).",
+    "Teraz uzupełnia **ramkę**."
+   ],
+   "teacherScript": "Is Marta a doctor?  “She's”: she is or she has?",
+   "studentTask": "zad. 1",
+   "aim": ""
+  },
+  {
+   "key": "CONTROLLED_PRACTICE",
+   "title": "Tajna karta",
+   "durationMin": 9,
+   "interaction": "zgadywanka",
+   "teacherSteps": [
+    "**Wzór:** uczeń trzyma kartę, pytasz Ty: „Is he a pilot?”",
+    "**Zamiana:** Ty trzymasz kartę, uczeń pyta i wpisuje do tabeli.",
+    "Odpowiadasz **tylko krótko**. Zły szyk? **Zdziwiona mina** i czekasz."
+   ],
+   "teacherScript": "Yes, he is.  No, he isn't.",
+   "studentTask": "zad. 2",
+   "aim": ""
+  },
+  {
+   "key": "FREER_PRACTICE",
+   "title": "Gra z monetą",
+   "durationMin": 10,
+   "interaction": "gra",
+   "teacherSteps": [
+    "**Wzór:** Ty rzucasz pierwszy i mówisz pełne zdanie.",
+    "Gracie **oboje**. Uczeń ocenia też Twoje odpowiedzi.",
+    "Zrób **2 błędy celowo**: „She is doctor.” Złapie je?"
+   ],
+   "studentTask": "zad. 3",
+   "aim": ""
+  },
+  {
+   "key": "PRODUCTION",
+   "title": "Ludzie z mojego życia",
+   "durationMin": 15,
+   "interaction": "rozmowa o zdjęciach",
+   "teacherSteps": [
+    "**Wzór:** pokaż swoje zdjęcie i powiedz 4 zdania.",
+    "Uczeń wybiera **3 zdjęcia** i notuje same słowa (2 min).",
+    "Uczeń opowiada. **Zgaduj źle**, niech Cię poprawia.",
+    "**Zamiana:** uczeń wypytuje o Twoje osoby."
+   ],
+   "teacherScript": "Is she a teacher?  Oh, she isn't? So what's her job?",
+   "studentTask": "zad. 4",
+   "aim": ""
+  },
+  {
+   "key": "WRAP_UP",
+   "title": "Kciuk w górę, kciuk w dół",
+   "durationMin": 5,
+   "interaction": "na głos",
+   "teacherSteps": [
+    "Mówisz **4 zdania z lekcji**, 2 z błędem. Kciuk w górę albo w dół.",
+    "Uczeń powtarza zdanie, z którego jest **dumny**.",
+    "Praca domowa: **nagranie głosowe**, 1 minuta."
+   ],
+   "aim": ""
+  }
+ ],
+ "reserveTask": {
+  "title": "Kłamczuch",
+  "durationMin": 7,
+  "teacherSteps": [
+   "Mówisz 3 zdania o sławnej osobie, **jedno fałszywe**.",
+   "Uczeń łapie fałsz: „He isn't from Spain!” Potem **zamiana**."
+  ],
+  "aim": ""
+ },
+ "timeSavers": [
+  {
+   "stageKey": "FREER_PRACTICE",
+   "tip": "Zakończ grę na polu 8."
+  }
+ ],
+ "homework": {
+  "task": "Record a 1-minute voice message about one person. Don't say the name. Your teacher guesses who it is!"
+ },
+ "studentHandout": {
+  "title": "People and jobs",
+  "exercises": [
+   {
+    "title": "Who's this?",
+    "tab": "TALK",
+    "instruction": "Listen. Say it together. Then change roles. Change the yellow words.",
+    "blocks": [
+     {
+      "type": "DIALOGUE",
+      "headers": [],
+      "rows": [
+       [
+        "A",
+        "Who's this?"
+       ],
+       [
+        "B",
+        "This is **Marta**. She's a **nurse**."
+       ],
+       [
+        "A",
+        "Is she from **Spain**?"
+       ],
+       [
+        "B",
+        "No, she isn't. She's from **Poland**."
+       ]
+      ]
+     },
+     {
+      "type": "TABLE",
+      "headers": [
+       "Who?",
+       "Job",
+       "Not from…",
+       "From…"
+      ],
+      "rows": [
+       [
+        "Daniel",
+        "football player",
+        "the US",
+        "the UK"
+       ],
+       [
+        "Sofia",
+        "manager",
+        "Spain",
+        "Mexico"
+       ]
+      ]
+     },
+     {
+      "type": "GRAMMAR_BOX",
+      "headers": [
+       "+",
+       "–",
+       "?"
+      ],
+      "rows": [
+       [
+        "She**'s** a nurse.",
+        "She **isn't** a pilot.",
+        "**Is she** a nurse?"
+       ],
+       [
+        "He ___ a pilot.",
+        "He ______ a nurse.",
+        "______ a pilot?"
+       ],
+       [
+        "Yes, she **is**. No, she **isn't**. Yes, he ____. No, he ______."
+       ]
+      ]
+     }
+    ],
+    "items": [],
+    "answerKey": [
+     "He's a pilot. He isn't a nurse. Is he a pilot?",
+     "Yes, he is. No, he isn't."
+    ]
+   },
+   {
+    "title": "The secret card",
+    "tab": "GUESS",
+    "instruction": "Your teacher has a secret card. Ask questions and complete the table. **Is he a…? Is she from…? Where's he from?**",
+    "blocks": [
+     {
+      "type": "TABLE",
+      "headers": [
+       "Who?",
+       "Job",
+       "City",
+       "Country"
+      ],
+      "rows": [
+       [
+        "Marta (she)",
+        "a nurse",
+        "Kraków",
+        "Poland"
+       ],
+       [
+        "Tom (he)",
+        "",
+        "",
+        ""
+       ],
+       [
+        "Ana (she)",
+        "",
+        "",
+        ""
+       ],
+       [
+        "Kenji (he)",
+        "",
+        "",
+        ""
+       ],
+       [
+        "Luis (he)",
+        "",
+        "",
+        ""
+       ],
+       [
+        "Ploy (she)",
+        "",
+        "",
+        ""
+       ]
+      ]
+     }
+    ],
+    "items": [],
+    "answerKey": [
+     "Tom: a taxi driver, London, the UK",
+     "Ana: a school teacher, Seville, Spain",
+     "Kenji: a pilot, Osaka, Japan",
+     "Luis: a farmer, Rosario, Argentina",
+     "Ploy: an office worker, Bangkok, Thailand"
+    ]
+   },
+   {
+    "title": "The coin game",
+    "tab": "PLAY",
+    "instruction": "Flip a coin. **Heads:** go 1 square. **Tails:** go 2 squares. Say a full sentence!",
+    "blocks": [
+     {
+      "type": "BOARD_GAME",
+      "headers": [],
+      "rows": [
+       [
+        "Say your name and your job.",
+        ""
+       ],
+       [
+        "Is Marta a doctor?",
+        ""
+       ],
+       [
+        "Act a job! Your teacher guesses.",
+        "ACTION"
+       ],
+       [
+        "Ask: Where … Kenji from?",
+        ""
+       ],
+       [
+        "Oh no! Go back 2.",
+        "CHANCE"
+       ],
+       [
+        "Is your best friend a teacher?",
+        ""
+       ],
+       [
+        "Say two jobs with **an**.",
+        "ACTION"
+       ],
+       [
+        "Find the mistake: He from Spain.",
+        ""
+       ],
+       [
+        "Ask your teacher about a friend.",
+        "ACTION"
+       ],
+       [
+        "Find the mistake: She is doctor.",
+        ""
+       ],
+       [
+        "Lucky you! Flip again.",
+        "CHANCE"
+       ],
+       [
+        "Tom: one true and one false sentence.",
+        ""
+       ]
+      ]
+     }
+    ],
+    "items": [],
+    "answerKey": [
+     "8: He's from Spain.",
+     "10: She's a doctor."
+    ]
+   },
+   {
+    "title": "People in my life",
+    "tab": "YOU",
+    "instruction": "Choose 3 photos on your phone. Write only words, not sentences. Then talk!",
+    "blocks": [
+     {
+      "type": "PROFILES",
+      "headers": [
+       "Name",
+       "Job",
+       "From",
+       "He / She isn't…"
+      ],
+      "rows": [
+       [
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "",
+        "",
+        "",
+        ""
+       ]
+      ]
+     }
+    ],
+    "items": [],
+    "answerKey": []
+   }
+  ]
+ },
+ "teacherNotes": {
+  "anticipatedProblems": [
+   {
+    "problem": "She is nurse.",
+    "response": "She's **a** nurse."
+   },
+   {
+    "problem": "She is from Spain?",
+    "response": "**Is she** from Spain?"
+   },
+   {
+    "problem": "Yes, she's.",
+    "response": "Yes, she **is**."
+   }
+  ]
+ },
+ "newReviewItems": [
+  {
+   "kind": "VOCAB",
+   "text": "nurse"
+  },
+  {
+   "kind": "VOCAB",
+   "text": "taxi driver"
+  },
+  {
+   "kind": "VOCAB",
+   "text": "office worker"
+  },
+  {
+   "kind": "VOCAB",
+   "text": "farmer"
+  },
+  {
+   "kind": "STRUCTURE",
+   "text": "Is she…? / No, she isn't."
+  },
+  {
+   "kind": "STRUCTURE",
+   "text": "a / an + job"
+  }
+ ],
+ "warnings": [],
+ "cards": [
+  {
+   "title": "Marta Lis",
+   "lines": [
+    "she",
+    "a nurse",
+    "Kraków, Poland"
+   ],
+   "icon": "NURSE"
+  },
+  {
+   "title": "Tom Baker",
+   "lines": [
+    "he",
+    "a taxi driver",
+    "London, the UK"
+   ],
+   "icon": "TAXI"
+  },
+  {
+   "title": "Ana Ruiz",
+   "lines": [
+    "she",
+    "a school teacher",
+    "Seville, Spain"
+   ],
+   "icon": "TEACHER"
+  },
+  {
+   "title": "Kenji Mori",
+   "lines": [
+    "he",
+    "a pilot",
+    "Osaka, Japan"
+   ],
+   "icon": "PILOT"
+  },
+  {
+   "title": "Luis Ortega",
+   "lines": [
+    "he",
+    "a farmer",
+    "Rosario, Argentina"
+   ],
+   "icon": "FARMER"
+  },
+  {
+   "title": "Ploy Chai",
+   "lines": [
+    "she",
+    "an office worker",
+    "Bangkok, Thailand"
+   ],
+   "icon": "OFFICE"
+  }
+ ],
+ "format": 2
+}
